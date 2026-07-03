@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{{const Y=new URLSearchParams(location.search).get("theme");if(Y==="light"||Y==="dark"){document.documentElement.dataset.theme=Y}}{const Y=()=>{try{if(document.querySelector('meta[name="color-scheme"]'))return;const k=getComputedStyle(document.documentElement).getPropertyValue("color-scheme").trim();if(k&&k!=="normal")return;const w=(X)=>{if(!X)return null;const F=getComputedStyle(X).backgroundColor.match(/^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s/]+([\d.]+%?))?\s*\)$/);if(!F)return null;const K=F[4]==null?1:parseFloat(F[4])/(F[4].endsWith("%")?100:1);if(K<0.99)return null;return[+F[1],+F[2],+F[3]]};const U=w(document.body)||w(document.documentElement);if(!U)return;const x=(X)=>{const F=X/255;return F<=0.04045?F/12.92:((F+0.055)/1.055)**2.4};const D=0.2126*x(U[0])+0.7152*x(U[1])+0.0722*x(U[2]);document.documentElement.style.setProperty("color-scheme",D<0.4?"dark":"light")}catch{}};if(document.readyState==="complete")Y();else window.addEventListener("load",Y)}var _=["https://claude.ai","https://preview.claude.ai","https://c79f98db-05e2-46cb-b7c8-6201e94da211.claudeusercontent.com"];var v=true;var P=30000;var h=3000;document.addEventListener("DOMContentLoaded",()=>{const Y=window.Babel;const k="om-src-id";if(Y&&Y.registerPlugin&&!(Y.availablePlugins&&Y.availablePlugins[k])){Y.registerPlugin(k,({types:D})=>({visitor:{JSXOpeningElement(X,F){const K=X.node;if(K.name&&K.name.type==="JSXMemberExpression")return;for(let z=0;z<K.attributes.length;z++){const V=K.attributes[z];if(V.type==="JSXAttribute"&&V.name&&V.name.name==="data-om-id")return}const B=F.file&&F.file.opts&&F.file.opts.filename||"?";const A=K.loc&&K.loc.start;const J=`jsx:${B}:${K.start??0}:${A?A.line:0}:${A?A.column+1:0}`;K.attributes.push(D.jsxAttribute(D.jsxIdentifier("data-om-id"),D.stringLiteral(J)))}}}))}const w="om-text-extract";let U=false;if(v&&Y&&Y.registerPlugin&&!(Y.availablePlugins&&Y.availablePlugins[w])){const D=window.React;if(D&&D.useSyncExternalStore&&D.createElement){U=true;const X={};const F=new Set;let K=0;window.__omTextO=X;window.__omTextSet=(J)=>{for(const z in J){const V=J[z];if(V==null)delete X[z];else X[z]=V}K++;F.forEach((z)=>z())};const B=(J)=>{F.add(J);return()=>F.delete(J)};const A=()=>K;window.__OmT=function J(z){D.useSyncExternalStore(B,A,A);return D.createElement("span",{"data-om-text":z.i,className:"__om-t"},z.i in X?X[z.i]:z.children)};Y.registerPlugin(w,({types:J})=>{const z={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const V={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const W=(Z,H)=>J.logicalExpression("??",J.memberExpression(J.logicalExpression("||",J.memberExpression(J.identifier("window"),J.identifier("__omTextO")),J.objectExpression([])),J.stringLiteral(Z),true),H);const Q=(Z)=>Z.file&&Z.file.opts&&Z.file.opts.filename||"?";const j=(Z)=>Z.file&&Z.file.code||"";const G=(Z,H)=>{const N=($)=>$&&$.start!=null&&$.end!=null&&($.type==="StringLiteral"||$.type==="TemplateLiteral"&&$.expressions.length===0)?[$.start,$.end]:null;const L=N(H);if(L)return L;if(H&&H.type==="Identifier"){const $=Z.scope.getBinding(H.name);if($&&$.constant&&$.path.node.type==="VariableDeclarator"){return N($.path.node.init)}}return null};const R=(Z,H,N)=>{const L=Z.node;let $=false;const M=(q,E)=>{$=true;return J.jsxElement(J.jsxOpeningElement(J.jsxIdentifier("__OmT"),[J.jsxAttribute(J.jsxIdentifier("i"),J.stringLiteral(q))],false),J.jsxClosingElement(J.jsxIdentifier("__OmT")),[E],false)};const C=L.children.map((q)=>{if(q.type==="JSXText"){if(q.start==null||q.end==null)return q;const E=N.slice(q.start,q.end);const f=E.length-E.trimStart().length;const I=E.length-E.trimEnd().length;if(f+I>=E.length)return q;return M(`txt:${H}:${q.start+f}:${q.end-I}`,q)}if(q.type==="JSXExpressionContainer"){const E=G(Z,q.expression);if(E)return M(`str:${H}:${E[0]}:${E[1]}`,q)}return q});if($)L.children=C};return{visitor:{JSXOpeningElement(Z,H){const N=Z.node;const L=Q(H);const $={};for(let M=0;M<N.attributes.length;M++){const C=N.attributes[M];if(C.type!=="JSXAttribute"||!C.name)continue;const q=C.name.name;if(!V[q])continue;if(!C.value||C.value.type!=="StringLiteral")continue;if(C.value.start==null||C.value.end==null)continue;const E=`txt:${L}:${C.value.start}:${C.value.end}`;$[q]=E;C.value=J.jsxExpressionContainer(W(E,J.stringLiteral(C.value.value)))}if(Object.keys($).length){N.attributes.push(J.jsxAttribute(J.jsxIdentifier("data-om-text-attrs"),J.stringLiteral(JSON.stringify($))))}},JSXElement(Z,H){const N=Z.node.openingElement;const L=N&&N.name&&N.name.name;if(L==="__OmT")return;if(typeof L==="string"&&z[L])return;R(Z,Q(H),j(H))},JSXFragment(Z,H){R(Z,Q(H),j(H))}}}})}}const x=U?["transform-react-jsx-source",k,w]:["transform-react-jsx-source",k];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((D,X)=>{const F=D.getAttribute("data-plugins")||"";const K=x.filter((B)=>F.indexOf(B)<0);if(K.length){D.setAttribute("data-plugins",F?`${F},${K.join(",")}`:K.join(","))}if(!D.hasAttribute("data-filename")){D.setAttribute("data-filename",D.getAttribute("src")||`inline-${X}`)}})});var S=window.parent;if(S&&S!==window){const Y=(J,z)=>{try{S.postMessage({__omelette_log:true,type:J,data:z},"*")}catch{}};["log","warn","error"].forEach((J)=>{const z=console[J];console[J]=(...V)=>{const W=V.map((Q)=>{try{return typeof Q==="object"?JSON.stringify(Q):String(Q)}catch{try{return String(Q)}catch{return"[unstringifiable]"}}}).join(" ");Y(J,W);z.apply(console,V)}});window.addEventListener("error",(J)=>{const z=J.target;if(z&&z!==window&&z.tagName){const V=z.src||z.href||"";Y("resource_error",`${z.tagName} failed to load: ${V}`)}else{Y("error",`${J.message||"Unknown error"} at ${J.filename||"?"}:${J.lineno||0}:${J.colno||0}`)}},true);window.addEventListener("unhandledrejection",(J)=>{const z=J.reason;const V=z instanceof Error?`${z.message} ${z.stack}`:String(z);Y("error",`Unhandled rejection: ${V}`)});const k=()=>{try{S.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(window.ResizeObserver)new ResizeObserver(k).observe(document.documentElement);const w=()=>{k();if(!document.querySelector('script[type="text/babel"],script[type="text/jsx"]'))return;const J=()=>document.getElementById("root")||document.querySelector("body > div[id]");const z=J()?.firstElementChild??null;let V=0;const W=()=>{const Q=J();if(Q&&Q.firstElementChild!==z||++V>30){k();return}setTimeout(W,100)};setTimeout(W,100)};if(document.readyState==="complete")w();else window.addEventListener("load",w);const U={};let x=0;const D=(J)=>new Promise((z,V)=>{if(!_.length){V(new Error("claude.complete: no parent origin"));return}const W=`c${++x}`;const Q=()=>setTimeout(()=>{delete U[W];V(new Error(`claude.complete: no data for ${P/1000}s`))},P);const j=Q();U[W]={resolve:z,reject:V,text:"",t:j,arm:Q};try{for(const G of _){S.postMessage({__om_api:true,id:W,body:J},G)}}catch(G){clearTimeout(j);delete U[W];V(G)}});const X=8;const F=async(J,z)=>{if(!Array.isArray(J.messages)){throw new Error("claude.complete: tools require a messages array")}const V=J.messages.slice();const W={...J,tools:J.tools.map((G)=>{if(G===null||typeof G!=="object")return G;const R={};for(const Z of Object.keys(G)){if(typeof G[Z]!=="function")R[Z]=G[Z]}return R})};const Q=W.tool_choice;const j=Q!=null&&(Q.type==="any"||Q.type==="tool")?{...W,tool_choice:Q.disable_parallel_tool_use!==undefined?{type:"auto",disable_parallel_tool_use:Q.disable_parallel_tool_use}:{type:"auto"}}:W;for(let G=0;G<X;G++){const R=await D({...G===0?W:j,messages:V});const Z=R.message;const H=Z&&Array.isArray(Z.content)?Z.content:null;const N=H?H.filter(($)=>$?.type==="tool_use"):[];if(Z?.stop_reason!=="tool_use"||N.length===0){return R.text}const L=[];for(const $ of N){const M=z.get($.name);if(!M){L.push({type:"tool_result",tool_use_id:$.id,content:`no handler for tool "${$.name}"`,is_error:true});continue}try{const C=await M($.input);const q=typeof C==="string"?C:A(C)??"";L.push({type:"tool_result",tool_use_id:$.id,content:q})}catch(C){L.push({type:"tool_result",tool_use_id:$.id,content:String(C?.message??C??"tool handler failed"),is_error:true})}}V.push({role:"assistant",content:H},{role:"user",content:L})}throw new Error(`claude.complete: exceeded ${X} tool turns`)};window.claude={complete(J){const z=J;if(z!==null&&typeof z==="object"&&Array.isArray(z.tools)&&z.tools.some((V)=>V!==null&&typeof V==="object"&&typeof V.run==="function")){const V=new Map;for(const W of z.tools){if(W!==null&&typeof W==="object"&&typeof W.run==="function"){V.set(String(W.name),W.run)}}return F(z,V)}return D(J).then((V)=>V.text)}};const K={};let B=0;window.omelette={writeFile:(J,z)=>new Promise((V,W)=>{if(!_.length){V();return}const Q=`f${++B}`;const j=setTimeout(()=>{delete K[Q];V()},h);K[Q]={resolve:V,reject:W,t:j};try{for(const G of _){S.postMessage({__om_file:true,id:Q,op:"write",path:J,content:z},G)}}catch{clearTimeout(j);delete K[Q];V()}})};const A=(J)=>{try{return JSON.stringify(J)}catch{return JSON.stringify(String(J))}};window.addEventListener("message",(J)=>{if(_.indexOf(J.origin)<0)return;if(J.source!==S)return;const z=J.data;if(!z)return;if(z.type==="omelette-preview-refresh"){if(typeof z.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(z.token))return;const Q=Math.max(1,Math.floor((z.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+z.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+Q;return}if(z.__om_file_r){const Q=K[z.id];if(!Q)return;clearTimeout(Q.t);delete K[z.id];if(z.ok)Q.resolve();else Q.reject(new Error(z.error||"write failed"));return}if(z.__om_api_r){const Q=U[z.id];if(!Q)return;if(z.error!=null){clearTimeout(Q.t);delete U[z.id];Q.reject(new Error(z.error));return}if(z.chunk!=null){clearTimeout(Q.t);Q.t=Q.arm();Q.text+=z.chunk;return}if(z.done){clearTimeout(Q.t);delete U[z.id];Q.resolve({text:z.text!=null?z.text:Q.text,message:z.message});return}return}if(!z.__om_eval)return;const V=z;const W=(Q)=>{J.source.postMessage({...Q,__om_eval_r:1,id:V.id},J.origin)};try{const Q=(0,eval)(V.code);if(Q&&typeof Q.then==="function"){Q.then((j)=>W({ok:1,v:A(j)}),(j)=>W({ok:0,e:String(j)}))}else{W({ok:1,v:A(Q)})}}catch(Q){W({ok:0,e:String(Q)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;}
+  *{box-sizing:border-box;}
+  ::-webkit-scrollbar{width:10px;height:10px;}
+  ::-webkit-scrollbar-thumb{background:#22344f;border-radius:6px;border:2px solid #0a1220;}
+  ::-webkit-scrollbar-track{background:transparent;}
+</style>
+</helmet>
+
+<div style="display:flex; flex-direction:column; height:100vh; width:100%; background:#0a1220; font-family:'IBM Plex Sans',system-ui,sans-serif; color:#dfe6ee; overflow:hidden;">
+
+  <!-- ══ TITLE BAR ══ -->
+  <div style="flex:none; height:44px; display:flex; align-items:center; justify-content:space-between; padding:0 16px; background:linear-gradient(90deg,#0c1526,#0a1220); border-bottom:1px solid #16243a;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div style="display:flex; align-items:baseline; font-family:'JetBrains Mono',monospace; font-weight:800; font-size:15px; letter-spacing:-0.02em;">
+        <span style="color:#3fb4f2; transform:skewX(-8deg); display:inline-block; margin-right:2px;">/</span>
+        <span style="color:#eef3f8;">QWT</span>
+      </div>
+      <span style="width:1px; height:16px; background:#22344f;"></span>
+      <span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.22em; color:#5d6b80;">QUANTWATCH</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#3fb4f2; display:flex; align-items:center; gap:7px;">
+        <span style="width:7px; height:7px; border-radius:50%; background:#3fb4f2; box-shadow:0 0 8px #3fb4f2;"></span>TRACKING
+      </span>
+      <div style="display:flex; gap:9px;">
+        <span style="width:12px; height:12px; border-radius:50%; background:#243450;"></span>
+        <span style="width:12px; height:12px; border-radius:50%; background:#243450;"></span>
+        <span style="width:12px; height:12px; border-radius:50%; background:#3a2732;"></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex:1; display:flex; min-height:0;">
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside style="flex:none; width:236px; background:#0c1526; border-right:1px solid #16243a; display:flex; flex-direction:column; padding:22px 16px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.28em; color:#4a5a72; padding:0 12px 14px;">NAVIGATION</div>
+      <nav style="display:flex; flex-direction:column; gap:4px;">
+        <sc-for list="{{ nav }}" as="item" hint-placeholder-count="6">
+          <div onClick="{{ item.onClick }}" style="{{ item.style }}">
+            <span style="width:18px; text-align:center; font-family:'JetBrains Mono',monospace; font-size:14px;">{{ item.icon }}</span>
+            <span style="flex:1; font-size:13.5px; font-weight:500;">{{ item.label }}</span>
+            <sc-if value="{{ item.badge }}" hint-placeholder-val="">
+              <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; padding:2px 7px; border-radius:20px; background:rgba(63,180,242,0.16); color:#3fb4f2;">{{ item.badge }}</span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </nav>
+
+      <div style="margin-top:auto; display:flex; flex-direction:column; gap:12px;">
+        <div style="padding:14px; border-radius:12px; background:#0f1a2c; border:1px solid #1c2c44;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="width:9px; height:9px; border-radius:50%; background:#5fe0c0; box-shadow:0 0 8px #5fe0c0;"></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#eef3f8;">ZOOY-PC</span>
+          </div>
+          <div style="font-size:11px; color:#5d6b80; line-height:1.5;">Server online · 2 watchers<br>window · afk</div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#3b4a63; padding:0 4px; letter-spacing:0.08em;">v0.13.2 · qw-edition</div>
+      </div>
+    </aside>
+
+    <!-- ══ MAIN ══ -->
+    <main style="flex:1; display:flex; flex-direction:column; min-width:0;">
+
+      <!-- Header -->
+      <header style="flex:none; padding:22px 32px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #16243a;">
+        <div>
+          <sc-if value="{{ showActivity }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <h1 style="margin:0; font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:800; letter-spacing:-0.02em; color:#eef3f8;">Activity</h1>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:#3fb4f2; padding:3px 9px; border:1px solid rgba(63,180,242,0.3); border-radius:6px;">01 · OVERVIEW</span>
+              </div>
+              <p style="margin:6px 0 0; font-size:13px; color:#8493a8;">How you spent your time in front of the machine.</p>
+            </div>
+          </sc-if>
+          <sc-if value="{{ showSettings }}" hint-placeholder-val="">
+            <div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <h1 style="margin:0; font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:800; letter-spacing:-0.02em; color:#eef3f8;">Settings</h1>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:#6fcf97; padding:3px 9px; border:1px solid rgba(111,207,151,0.3); border-radius:6px;">02 · FOCUS LOCK</span>
+              </div>
+              <p style="margin:6px 0 0; font-size:13px; color:#8493a8;">Tune Focus Lock to your own rhythm — from a light nudge to a hard lock.</p>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px;">
+          <sc-if value="{{ showActivity }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex; align-items:center; gap:14px;">
+          <!-- date nav -->
+          <div style="display:flex; align-items:center; gap:2px; background:#0f1a2c; border:1px solid #1c2c44; border-radius:10px; padding:4px;">
+            <button style="width:32px; height:32px; border:none; background:transparent; color:#8493a8; border-radius:7px; cursor:pointer; font-size:15px;" style-hover="background:#16243a; color:#eef3f8;">‹</button>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#eef3f8; padding:0 12px; min-width:128px; text-align:center;">Fri · Jul 3, 2026</span>
+            <button style="width:32px; height:32px; border:none; background:transparent; color:#8493a8; border-radius:7px; cursor:pointer; font-size:15px;" style-hover="background:#16243a; color:#eef3f8;">›</button>
+          </div>
+          <!-- period segmented -->
+          <div style="display:flex; background:#0f1a2c; border:1px solid #1c2c44; border-radius:10px; padding:4px; gap:2px;">
+            <sc-for list="{{ periods }}" as="p" hint-placeholder-count="3">
+              <button onClick="{{ p.onClick }}" style="{{ p.style }}">{{ p.label }}</button>
+            </sc-for>
+          </div>
+            </div>
+          </sc-if>
+          <div style="width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,#3fb4f2,#2a6fb0); display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px; color:#06101e;">ZY</div>
+        </div>
+      </header>
+
+      <!-- TIME TOOLS BAR -->
+      <sc-if value="{{ showActivity }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:none; display:flex; align-items:center; justify-content:center; gap:14px; padding:11px 32px; border-bottom:1px solid #16243a; background:#0b1322; flex-wrap:wrap;">
+
+        <!-- Stopwatch -->
+        <div style="display:flex; align-items:center; gap:9px; padding:5px 6px 5px 12px; border-radius:10px; background:#0f1a2c; border:1px solid #1c2c44;">
+          <span style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.12em; color:#5d6b80;">STOPWATCH</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700; color:#eef3f8; min-width:56px; text-align:center;">{{ swLabel }}</span>
+          <button onClick="{{ swToggle }}" style="width:28px; height:28px; border-radius:8px; border:none; background:rgba(63,180,242,0.14); color:#3fb4f2; cursor:pointer; font-size:11px;" style-hover="background:rgba(63,180,242,0.26);">{{ swIcon }}</button>
+          <button onClick="{{ swReset }}" style="width:28px; height:28px; border-radius:8px; border:none; background:transparent; color:#8493a8; cursor:pointer; font-size:13px;" style-hover="color:#eef3f8;">↺</button>
+        </div>
+
+        <!-- Timer -->
+        <div style="display:flex; align-items:center; gap:7px; padding:5px 6px 5px 12px; border-radius:10px; background:#0f1a2c; border:1px solid #1c2c44;">
+          <span style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.12em; color:#5d6b80;">TIMER</span>
+          <button onClick="{{ timerDec }}" style="width:24px; height:24px; border-radius:7px; border:1px solid #22344f; background:#0a1424; color:#8493a8; cursor:pointer; font-size:14px;" style-hover="border-color:#3fb4f2; color:#3fb4f2;">−</button>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700; color:#eef3f8; min-width:52px; text-align:center;">{{ timerLabel }}</span>
+          <button onClick="{{ timerInc }}" style="width:24px; height:24px; border-radius:7px; border:1px solid #22344f; background:#0a1424; color:#8493a8; cursor:pointer; font-size:14px;" style-hover="border-color:#3fb4f2; color:#3fb4f2;">+</button>
+          <button onClick="{{ timerToggle }}" style="width:28px; height:28px; border-radius:8px; border:none; background:rgba(63,180,242,0.14); color:#3fb4f2; cursor:pointer; font-size:11px;" style-hover="background:rgba(63,180,242,0.26);">{{ timerIcon }}</button>
+          <button onClick="{{ timerReset }}" style="width:28px; height:28px; border-radius:8px; border:none; background:transparent; color:#8493a8; cursor:pointer; font-size:13px;" style-hover="color:#eef3f8;">↺</button>
+        </div>
+
+        <!-- Alarm -->
+        <div style="display:flex; align-items:center; gap:9px; padding:5px 12px; border-radius:10px; background:#0f1a2c; border:1px solid #1c2c44;">
+          <span style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.12em; color:#5d6b80;">ALARM</span>
+          <button onClick="{{ alarmDec }}" style="width:24px; height:24px; border-radius:7px; border:1px solid #22344f; background:#0a1424; color:#8493a8; cursor:pointer; font-size:14px;" style-hover="border-color:#3fb4f2; color:#3fb4f2;">−</button>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700; color:#eef3f8; min-width:48px; text-align:center;">{{ alarmLabel }}</span>
+          <button onClick="{{ alarmInc }}" style="width:24px; height:24px; border-radius:7px; border:1px solid #22344f; background:#0a1424; color:#8493a8; cursor:pointer; font-size:14px;" style-hover="border-color:#3fb4f2; color:#3fb4f2;">+</button>
+          <span onClick="{{ alarmToggle }}" style="{{ alarmTrackStyle }}"><span style="{{ alarmKnobStyle }}"></span></span>
+        </div>
+
+        <!-- Trading Time — US Market (premium, QW-branded) -->
+        <div title="Trading Time — US Market" style="display:flex; align-items:center; gap:11px; padding:6px 14px 6px 12px; border-radius:11px; background:linear-gradient(135deg, rgba(63,180,242,0.14), rgba(166,140,242,0.12)); border:1px solid rgba(63,180,242,0.4); box-shadow:0 0 18px rgba(63,180,242,0.1);">
+          <div style="display:flex; align-items:baseline; font-family:'JetBrains Mono',monospace; font-weight:800; font-size:14px; letter-spacing:-0.02em;">
+            <span style="color:#3fb4f2; transform:skewX(-8deg); display:inline-block; margin-right:1px;">/</span><span style="color:#eef3f8;">QWT</span>
+          </div>
+          <span style="width:1px; height:22px; background:rgba(63,180,242,0.28);"></span>
+          <div style="display:flex; flex-direction:column; line-height:1.1;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.14em; color:#8493a8;">US MARKET · {{ marketSub }}</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:15px; font-weight:800; color:{{ marketColor }}; margin-top:2px; letter-spacing:0.02em;">{{ marketValue }}</span>
+          </div>
+          <span style="{{ marketDotStyle }}"></span>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- Scroll body: ACTIVITY -->
+      <sc-if value="{{ showActivity }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1; overflow-y:auto; padding:26px 32px 48px;">
+
+        <!-- STAT ROW -->
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:20px;">
+
+          <div style="grid-column:span 1; padding:20px; border-radius:14px; background:#0f1a2c; border:1px solid #1c2c44; position:relative; overflow:hidden;">
+            <div style="position:absolute; inset:0; opacity:0.4; background:repeating-linear-gradient(-32deg, rgba(63,180,242,0.05) 0, rgba(63,180,242,0.05) 2px, transparent 2px, transparent 8px);"></div>
+            <div style="position:relative;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.18em; color:#5d6b80;">ACTIVE TIME</div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:34px; font-weight:800; color:#eef3f8; margin-top:8px; letter-spacing:-0.02em; white-space:nowrap;">6<span style="font-size:18px; color:#8493a8;">h</span> 12<span style="font-size:18px; color:#8493a8;">m</span></div>
+              <div style="font-size:12px; color:#5fe0c0; margin-top:6px;">▲ 44m vs yesterday</div>
+            </div>
+          </div>
+
+          <div style="padding:20px; border-radius:14px; background:#0f1a2c; border:1px solid #1c2c44;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.18em; color:#5d6b80;">WORK</div>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:34px; font-weight:800; color:#3fb4f2; margin-top:8px; letter-spacing:-0.02em; white-space:nowrap;">4<span style="font-size:18px; opacity:0.6;">h</span> 32<span style="font-size:18px; opacity:0.6;">m</span></div>
+            <div style="font-size:12px; color:#8493a8; margin-top:6px;">73% of active time</div>
+          </div>
+
+          <div style="padding:20px; border-radius:14px; background:#0f1a2c; border:1px solid #1c2c44;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.18em; color:#5d6b80;">REST</div>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:34px; font-weight:800; color:#5fe0c0; margin-top:8px; letter-spacing:-0.02em; white-space:nowrap;">1<span style="font-size:18px; opacity:0.6;">h</span> 40<span style="font-size:18px; opacity:0.6;">m</span></div>
+            <div style="font-size:12px; color:#8493a8; margin-top:6px;">27% · breaks & media</div>
+          </div>
+
+          <div style="padding:20px; border-radius:14px; background:#0f1a2c; border:1px solid #1c2c44;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.18em; color:#5d6b80;">FOCUS STREAK</div>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:34px; font-weight:800; color:#eef3f8; margin-top:8px; letter-spacing:-0.02em; white-space:nowrap;">52<span style="font-size:18px; color:#8493a8;">min</span></div>
+            <div style="font-size:12px; color:#8493a8; margin-top:6px;">longest uninterrupted block</div>
+          </div>
+        </div>
+
+        <!-- FOCUS LOCK + DONUT ROW -->
+        <div style="display:grid; grid-template-columns:2fr 1fr; gap:18px; margin-bottom:20px;">
+
+          <!-- Focus Lock (fork feature) -->
+          <div style="padding:24px; border-radius:14px; background:linear-gradient(150deg,#101f36,#0d1728); border:1px solid #22344f; position:relative; overflow:hidden;">
+            <div style="position:absolute; top:-40px; right:-40px; width:180px; height:180px; border-radius:50%; background:radial-gradient(circle, {{ lockGlow }}, transparent 70%); pointer-events:none;"></div>
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; position:relative;">
+              <div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; color:#6fcf97;">FOCUS LOCK</span>
+                  <span style="{{ lockBadgeStyle }}">{{ lockBadgeText }}</span>
+                </div>
+                <div style="font-size:14px; color:#8493a8; margin-top:8px; max-width:400px; line-height:1.6;">A gentle daily counter — it nudges you, never cuts you off mid-work. A hard lock happens only when <span style="color:#dfe6ee;">you</span> choose to engage it.</div>
+              </div>
+              <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8493a8;">ENFORCE</span>
+                <span onClick="{{ toggleEnforce }}" style="{{ enforceTrackStyle }}">
+                  <span style="{{ enforceKnobStyle }}"></span>
+                </span>
+              </label>
+            </div>
+
+            <!-- limit progress -->
+            <div style="margin-top:22px; position:relative;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:9px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#eef3f8;">4h 32m <span style="color:#5d6b80;">/ 6h 00m soft target</span></span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#6fcf97;">reminder only</span>
+              </div>
+              <div style="height:14px; border-radius:8px; background:#0a1424; border:1px solid #1c2c44; overflow:hidden; display:flex;">
+                <div style="width:76%; background:linear-gradient(90deg,#3fb4f2,#5f93e0); position:relative;"></div>
+                <div style="flex:1; background:repeating-linear-gradient(-45deg,#16243a 0,#16243a 4px,transparent 4px,transparent 8px);"></div>
+              </div>
+              <div style="display:flex; gap:22px; margin-top:14px;">
+                <div><div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.16em; color:#5d6b80;">NEXT BREAK</div><div style="font-family:'JetBrains Mono',monospace; font-size:16px; color:#eef3f8; margin-top:4px;">in 18 min</div></div>
+                <div><div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.16em; color:#5d6b80;">RHYTHM</div><div style="font-family:'JetBrains Mono',monospace; font-size:16px; color:#eef3f8; margin-top:4px;">50 / 10</div></div>
+                <div><div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.16em; color:#5d6b80;">BREAKS TAKEN</div><div style="font-family:'JetBrains Mono',monospace; font-size:16px; color:#eef3f8; margin-top:4px;">4 / 5</div></div>
+              </div>
+            </div>
+
+            <!-- actions -->
+            <div style="display:flex; gap:12px; margin-top:24px;">
+              <button onClick="{{ openConfirm }}" style="{{ lockBtnStyle }}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4.5" y="10.5" width="15" height="10" rx="2.4"></rect>
+                  <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path>
+                  <circle cx="12" cy="15.2" r="1.3" fill="currentColor" stroke="none"></circle>
+                </svg>
+                {{ lockBtnLabel }}
+              </button>
+              <button onClick="{{ openCoffee }}" style="flex:none; display:flex; align-items:center; gap:9px; padding:0 20px; height:44px; border-radius:11px; background:rgba(178,138,102,0.09); border:1px solid rgba(178,138,102,0.4); color:#d9b48f; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; cursor:pointer;" style-hover="background:rgba(178,138,102,0.16); border-color:#b28a66; color:#e8c9a6;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 9h13v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"></path>
+                  <path d="M17 10h2.2a2.3 2.3 0 0 1 0 4.6H17"></path>
+                  <path d="M8 2.2c-.7.8-.7 1.7 0 2.5m3.5-2.5c-.7.8-.7 1.7 0 2.5"></path>
+                </svg>
+                Coffee time
+              </button>
+              <button onClick="{{ openSpotify }}" style="flex:none; display:flex; align-items:center; gap:9px; padding:0 20px; height:44px; border-radius:11px; background:rgba(29,185,84,0.1); border:1px solid rgba(29,185,84,0.42); color:#4fd977; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; cursor:pointer;" style-hover="background:rgba(29,185,84,0.18); border-color:#1db954; color:#5ee88a;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.59 14.43a.62.62 0 0 1-.86.21c-2.35-1.44-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.21c3.81-.87 7.08-.5 9.72 1.11.29.18.38.57.21.85Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.66-6.79-2.14-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.57 11.24 1.33.36.22.48.7.25 1.07Zm.11-2.84c-3.23-1.92-8.56-2.1-11.64-1.16a.94.94 0 1 1-.54-1.8c3.54-1.07 9.42-.86 13.14 1.35a.94.94 0 0 1-.96 1.61Z"></path></svg>
+                Spotify
+              </button>
+              <button onClick="{{ openSmart }}" style="flex:none; display:flex; align-items:center; gap:9px; padding:0 20px; height:44px; border-radius:11px; background:rgba(166,140,242,0.1); border:1px solid rgba(166,140,242,0.42); color:#b9a4f7; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; cursor:pointer;" style-hover="background:rgba(166,140,242,0.18); border-color:#a68cf2; color:#c9b9fa;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5.5 10v9.5h13V10"></path><path d="M10 19.5v-5h4v5"></path></svg>
+                Smart Home
+              </button>
+            </div>
+          </div>
+
+          <!-- Category donut -->
+          <div style="padding:24px; border-radius:14px; background:#0f1a2c; border:1px solid #1c2c44; display:flex; flex-direction:column;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; color:#5d6b80; margin-bottom:18px;">CATEGORIES</div>
+            <div style="display:flex; justify-content:center; margin-bottom:20px;">
+              <div style="width:150px; height:150px; border-radius:50%; background:{{ donutBg }}; display:flex; align-items:center; justify-content:center; position:relative;">
+                <div style="width:96px; height:96px; border-radius:50%; background:#0f1a2c; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:800; color:#eef3f8;">6h12</span>
+                  <span style="font-size:10px; color:#5d6b80;">total</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span style="width:10px; height:10px; border-radius:3px; background:{{ c.color }};"></span>
+                  <span style="flex:1; font-size:13px; color:#dfe6ee;">{{ c.name }}</span>
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8493a8;">{{ c.pctLabel }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <!-- DETAIL TABS -->
+        <div style="display:flex; align-items:center; gap:6px; margin-bottom:14px; background:#0f1a2c; border:1px solid #1c2c44; border-radius:11px; padding:5px; width:fit-content;">
+          <sc-for list="{{ detailTabs }}" as="tab" hint-placeholder-count="4">
+            <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">{{ tab.label }}</button>
+          </sc-for>
+        </div>
+
+        <!-- BAR LISTS ROW -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:20px;">
+
+          <div style="padding:22px 24px; border-radius:14px; background:#0f1a2c; border:1px solid #1c2c44;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; color:#5d6b80;">{{ panelL.title }}</span>
+              <span style="font-size:12px; color:#3fb4f2; cursor:pointer;">View all →</span>
+            </div>
+            <sc-for list="{{ panelL.rows }}" as="r" hint-placeholder-count="5">
+              <div style="display:flex; align-items:center; gap:14px; padding:11px 0; border-bottom:1px solid #16243a;">
+                <span style="width:18px; flex:none; font-family:'JetBrains Mono',monospace; font-size:12px; color:#4a5a72;">{{ r.rank }}</span>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:13.5px; color:#eef3f8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ r.label }}</div>
+                  <sc-if value="{{ r.sub }}" hint-placeholder-val="">
+                    <div style="font-size:11px; color:#5d6b80; margin-top:2px;">{{ r.sub }}</div>
+                  </sc-if>
+                </div>
+                <span style="width:74px; flex:none; height:7px; border-radius:5px; background:#16243a; overflow:hidden; display:block;"><span style="display:block; height:100%; border-radius:5px; width:{{ r.pct }}%; background:{{ r.color }};"></span></span>
+                <span style="width:58px; flex:none; text-align:right; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#dfe6ee;">{{ r.time }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="padding:22px 24px; border-radius:14px; background:#0f1a2c; border:1px solid #1c2c44;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; color:#5d6b80;">{{ panelR.title }}</span>
+              <span style="font-size:12px; color:#3fb4f2; cursor:pointer;">View all →</span>
+            </div>
+            <sc-for list="{{ panelR.rows }}" as="r" hint-placeholder-count="5">
+              <div style="display:flex; align-items:center; gap:14px; padding:11px 0; border-bottom:1px solid #16243a;">
+                <span style="width:18px; flex:none; font-family:'JetBrains Mono',monospace; font-size:12px; color:#4a5a72;">{{ r.rank }}</span>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:13.5px; color:#eef3f8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ r.label }}</div>
+                  <sc-if value="{{ r.sub }}" hint-placeholder-val="">
+                    <div style="font-size:11px; color:#5d6b80; margin-top:2px;">{{ r.sub }}</div>
+                  </sc-if>
+                </div>
+                <span style="width:74px; flex:none; height:7px; border-radius:5px; background:#16243a; overflow:hidden; display:block;"><span style="display:block; height:100%; border-radius:5px; width:{{ r.pct }}%; background:{{ r.color }};"></span></span>
+                <span style="width:58px; flex:none; text-align:right; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#dfe6ee;">{{ r.time }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- TIMELINE -->
+        <div style="padding:22px 24px; border-radius:14px; background:#0f1a2c; border:1px solid #1c2c44;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; color:#5d6b80;">TIMELINE · 24H</span>
+            <div style="display:flex; gap:16px;">
+              <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+                <span style="display:flex; align-items:center; gap:7px; font-size:11px; color:#8493a8;"><span style="width:9px;height:9px;border-radius:2px;background:{{ c.color }};"></span>{{ c.name }}</span>
+              </sc-for>
+            </div>
+          </div>
+          <div style="position:relative; height:52px; border-radius:8px; background:#0a1424; border:1px solid #16243a; overflow:hidden;">
+            <sc-for list="{{ segments }}" as="s" hint-placeholder-count="14">
+              <div style="position:absolute; top:0; bottom:0; left:{{ s.left }}%; width:{{ s.width }}%; background:{{ s.color }};"></div>
+            </sc-for>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:8px; font-family:'JetBrains Mono',monospace; font-size:10px; color:#4a5a72;">
+            <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
+          </div>
+        </div>
+
+      </div>
+      </sc-if>
+
+      <!-- Scroll body: SETTINGS -->
+      <sc-if value="{{ showSettings }}" hint-placeholder-val="">
+      <div style="flex:1; overflow-y:auto; padding:26px 32px 48px;">
+        <div style="max-width:860px;">
+
+          <!-- STRICTNESS -->
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; color:#5d6b80; margin-bottom:6px;">STRICTNESS LEVEL</div>
+          <p style="font-size:13.5px; color:#8493a8; margin:0 0 18px; line-height:1.6; max-width:560px;">One feature for everyone. Discipline yourself with a gentle nudge, or hand the machine the guard rails when you can’t stop on your own.</p>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:36px;">
+            <sc-for list="{{ strictOptions }}" as="o" hint-placeholder-count="3">
+              <div onClick="{{ o.onClick }}" style="{{ o.cardStyle }}">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span style="{{ o.dotStyle }}"></span>
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:15px; font-weight:700; color:{{ o.labelColor }};">{{ o.label }}</span>
+                  <sc-if value="{{ o.tag }}" hint-placeholder-val="">
+                    <span style="{{ o.tagStyle }}">{{ o.tag }}</span>
+                  </sc-if>
+                </div>
+                <div style="font-size:12.5px; color:#8493a8; line-height:1.6;">{{ o.desc }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- TIMING -->
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; color:#5d6b80; margin-bottom:6px;">TIMING</div>
+          <p style="font-size:13.5px; color:#8493a8; margin:0 0 18px; line-height:1.6; max-width:560px;">Every interval is yours to set. Built for anything from a short session to a 17-hour day.</p>
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:36px;">
+
+            <div style="padding:20px; border-radius:14px; background:#0f1a2c; border:1px solid #1c2c44;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.16em; color:#5d6b80;">DAILY SOFT TARGET</div>
+              <div style="font-size:12px; color:#5d6b80; margin-top:4px;">A reminder line, never an auto-cutoff (unless Strict).</div>
+              <div style="display:flex; align-items:center; gap:14px; margin-top:16px;">
+                <button onClick="{{ decDaily }}" style="width:40px; height:40px; border-radius:10px; background:#0a1424; border:1px solid #22344f; color:#dfe6ee; font-size:20px; cursor:pointer;" style-hover="border-color:#3fb4f2; color:#3fb4f2;">−</button>
+                <span style="flex:1; text-align:center; font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:800; color:#eef3f8;">{{ dailyLimitLabel }}</span>
+                <button onClick="{{ incDaily }}" style="width:40px; height:40px; border-radius:10px; background:#0a1424; border:1px solid #22344f; color:#dfe6ee; font-size:20px; cursor:pointer;" style-hover="border-color:#3fb4f2; color:#3fb4f2;">+</button>
+              </div>
+            </div>
+
+            <div style="padding:20px; border-radius:14px; background:#0f1a2c; border:1px solid #1c2c44;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.16em; color:#5d6b80;">ENGAGE-LOCK DURATION</div>
+              <div style="font-size:12px; color:#5d6b80; margin-top:4px;">Default length when you lock to one app.</div>
+              <div style="display:flex; align-items:center; gap:14px; margin-top:16px;">
+                <button onClick="{{ decLock }}" style="width:40px; height:40px; border-radius:10px; background:#0a1424; border:1px solid #22344f; color:#dfe6ee; font-size:20px; cursor:pointer;" style-hover="border-color:#6fcf97; color:#6fcf97;">−</button>
+                <span style="flex:1; text-align:center; font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:800; color:#eef3f8;">{{ lockDurLabel }}</span>
+                <button onClick="{{ incLock }}" style="width:40px; height:40px; border-radius:10px; background:#0a1424; border:1px solid #22344f; color:#dfe6ee; font-size:20px; cursor:pointer;" style-hover="border-color:#6fcf97; color:#6fcf97;">+</button>
+              </div>
+            </div>
+
+            <div style="padding:20px; border-radius:14px; background:#0f1a2c; border:1px solid #1c2c44;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.16em; color:#5d6b80;">WORK INTERVAL</div>
+              <div style="font-size:12px; color:#5d6b80; margin-top:4px;">Focused stretch before a break nudge.</div>
+              <div style="display:flex; align-items:center; gap:14px; margin-top:16px;">
+                <button onClick="{{ decWork }}" style="width:40px; height:40px; border-radius:10px; background:#0a1424; border:1px solid #22344f; color:#dfe6ee; font-size:20px; cursor:pointer;" style-hover="border-color:#3fb4f2; color:#3fb4f2;">−</button>
+                <span style="flex:1; text-align:center; font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:800; color:#eef3f8;">{{ workLabel }}</span>
+                <button onClick="{{ incWork }}" style="width:40px; height:40px; border-radius:10px; background:#0a1424; border:1px solid #22344f; color:#dfe6ee; font-size:20px; cursor:pointer;" style-hover="border-color:#3fb4f2; color:#3fb4f2;">+</button>
+              </div>
+            </div>
+
+            <div style="padding:20px; border-radius:14px; background:#0f1a2c; border:1px solid #1c2c44;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.16em; color:#5d6b80;">REST INTERVAL</div>
+              <div style="font-size:12px; color:#5d6b80; margin-top:4px;">Suggested break length.</div>
+              <div style="display:flex; align-items:center; gap:14px; margin-top:16px;">
+                <button onClick="{{ decRest }}" style="width:40px; height:40px; border-radius:10px; background:#0a1424; border:1px solid #22344f; color:#dfe6ee; font-size:20px; cursor:pointer;" style-hover="border-color:#5fe0c0; color:#5fe0c0;">−</button>
+                <span style="flex:1; text-align:center; font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:800; color:#eef3f8;">{{ restLabel }}</span>
+                <button onClick="{{ incRest }}" style="width:40px; height:40px; border-radius:10px; background:#0a1424; border:1px solid #22344f; color:#dfe6ee; font-size:20px; cursor:pointer;" style-hover="border-color:#5fe0c0; color:#5fe0c0;">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BEHAVIOUR NOTE -->
+          <div style="padding:20px 22px; border-radius:14px; background:#0a1424; border:1px solid #1c2c44; display:flex; gap:16px;">
+            <span style="width:10px; border-radius:6px; background:{{ strictColor }}; flex:none;"></span>
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.16em; color:{{ strictColor }};">CURRENT BEHAVIOUR</div>
+              <p style="font-size:13.5px; color:#dfe6ee; line-height:1.7; margin:8px 0 10px;">{{ strictNote }}</p>
+              <p style="font-size:12.5px; color:#8493a8; line-height:1.6; margin:0;">The emergency cancel code is <span style="color:#6fcf97;">always available</span> — no matter the level, you can never be locked out for good.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      </sc-if>
+    </main>
+  </div>
+
+  <!-- ══ SMART HOME MODAL ══ -->
+  <sc-if value="{{ smartOpen }}" hint-placeholder-val="">
+    <div style="position:fixed; inset:0; z-index:60; background:rgba(6,12,24,0.82); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:24px;">
+      <div style="width:100%; max-width:480px; border-radius:18px; background:linear-gradient(160deg,#181430,#0c1526); border:1px solid #2c2350; box-shadow:0 30px 80px rgba(0,0,0,0.6); overflow:hidden; position:relative;">
+        <div style="position:absolute; top:-60px; right:-40px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle, rgba(166,140,242,0.2), transparent 70%); pointer-events:none;"></div>
+
+        <div style="padding:32px 32px 28px; position:relative;">
+          <div style="display:flex; align-items:center; gap:13px;">
+            <div style="width:46px; height:46px; border-radius:13px; border:1.5px solid rgba(166,140,242,0.5); display:flex; align-items:center; justify-content:center; color:#b9a4f7;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5.5 10v9.5h13V10"></path><path d="M10 19.5v-5h4v5"></path></svg>
+            </div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:9px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.24em; color:#b9a4f7;">SMART HOME</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; letter-spacing:0.14em; padding:2px 7px; border-radius:20px; background:rgba(166,140,242,0.16); color:#b9a4f7;">CONCEPT</span>
+              </div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:800; color:#eef3f8; margin-top:4px; letter-spacing:-0.01em;">Work Mode</div>
+            </div>
+          </div>
+
+          <p style="font-size:14px; color:#a4b2c6; line-height:1.7; margin:18px 0 22px;">Sit down to work, press one button, and your whole environment tunes itself for the session. One tap = your home’s work mode.</p>
+
+          <!-- scene devices -->
+          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:24px;">
+            <div style="display:flex; align-items:center; gap:13px; padding:12px 14px; border-radius:11px; background:#0a1424; border:1px solid #16243a;">
+              <span style="width:34px; height:34px; border-radius:9px; background:rgba(166,140,242,0.12); flex:none; display:flex; align-items:center; justify-content:center; color:#b9a4f7;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"></path></svg></span>
+              <div style="flex:1;"><div style="font-size:13.5px; color:#eef3f8;">Task lighting</div><div style="font-size:11px; color:#5d6b80; margin-top:2px;">4000K · 80%</div></div>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#6fcf97;">READY</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:13px; padding:12px 14px; border-radius:11px; background:#0a1424; border:1px solid #16243a;">
+              <span style="width:34px; height:34px; border-radius:9px; background:rgba(166,140,242,0.12); flex:none; display:flex; align-items:center; justify-content:center; color:#b9a4f7;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"></path><path d="M17 10h2.2a2.3 2.3 0 0 1 0 4.6H17"></path></svg></span>
+              <div style="flex:1;"><div style="font-size:13.5px; color:#eef3f8;">Coffee maker / kettle</div><div style="font-size:11px; color:#5d6b80; margin-top:2px;">warming up · espresso</div></div>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#6fcf97;">READY</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:13px; padding:12px 14px; border-radius:11px; background:#0a1424; border:1px solid #16243a;">
+              <span style="width:34px; height:34px; border-radius:9px; background:rgba(166,140,242,0.12); flex:none; display:flex; align-items:center; justify-content:center; color:#b9a4f7;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.2"></circle></svg></span>
+              <div style="flex:1;"><div style="font-size:13.5px; color:#eef3f8;">Robot vacuum</div><div style="font-size:11px; color:#5d6b80; margin-top:2px;">cleaning other rooms</div></div>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#6fcf97;">READY</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:13px; padding:12px 14px; border-radius:11px; background:#0a1424; border:1px solid #16243a;">
+              <span style="width:34px; height:34px; border-radius:9px; background:rgba(166,140,242,0.12); flex:none; display:flex; align-items:center; justify-content:center; color:#b9a4f7;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2v20"></path><path d="M14.5 2v20"></path><path d="M2 12h20"></path></svg></span>
+              <div style="flex:1;"><div style="font-size:13.5px; color:#eef3f8;">Climate · quiet</div><div style="font-size:11px; color:#5d6b80; margin-top:2px;">22° · “do not disturb”</div></div>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#6fcf97;">READY</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px;">
+            <button onClick="{{ closeSmart }}" style="flex:none; padding:0 22px; height:46px; border-radius:11px; background:transparent; border:1px solid #2a3c58; color:#8493a8; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; cursor:pointer;" style-hover="border-color:#8493a8; color:#dfe6ee;">Later</button>
+            <button onClick="{{ closeSmart }}" style="flex:1; display:flex; align-items:center; justify-content:center; gap:9px; height:46px; border-radius:11px; border:none; background:linear-gradient(90deg,#a68cf2,#7d5fd6); color:#0e0a22; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; letter-spacing:0.03em; cursor:pointer;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"></path></svg>
+              Activate work mode
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ══ SPOTIFY MODAL ══ -->
+  <sc-if value="{{ spotifyOpen }}" hint-placeholder-val="">
+    <div style="position:fixed; inset:0; z-index:60; background:rgba(6,12,24,0.82); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:24px;">
+      <div style="width:100%; max-width:460px; border-radius:18px; background:linear-gradient(160deg,#10241a,#0c1526); border:1px solid #1e3a2a; box-shadow:0 30px 80px rgba(0,0,0,0.6); overflow:hidden; position:relative;">
+        <div style="position:absolute; top:-60px; right:-40px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle, rgba(29,185,84,0.2), transparent 70%); pointer-events:none;"></div>
+
+        <div style="padding:32px 32px 28px; position:relative;">
+          <div style="display:flex; align-items:center; gap:13px;">
+            <div style="width:46px; height:46px; border-radius:50%; background:#1db954; display:flex; align-items:center; justify-content:center; color:#06210f; box-shadow:0 0 30px rgba(29,185,84,0.35);">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.59 14.43a.62.62 0 0 1-.86.21c-2.35-1.44-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.21c3.81-.87 7.08-.5 9.72 1.11.29.18.38.57.21.85Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.66-6.79-2.14-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.57 11.24 1.33.36.22.48.7.25 1.07Zm.11-2.84c-3.23-1.92-8.56-2.1-11.64-1.16a.94.94 0 1 1-.54-1.8c3.54-1.07 9.42-.86 13.14 1.35a.94.94 0 0 1-.96 1.61Z"></path></svg>
+            </div>
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.24em; color:#4fd977;">SPOTIFY</div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:800; color:#eef3f8; margin-top:4px; letter-spacing:-0.01em;">Opening Spotify…</div>
+            </div>
+          </div>
+
+          <p style="font-size:14.5px; color:#dfe6ee; line-height:1.75; margin:20px 0 22px; padding-left:14px; border-left:2px solid #1db954;">QuantWave recommends music for peak productivity.</p>
+
+          <!-- recommended playlists -->
+          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:26px;">
+            <div style="display:flex; align-items:center; gap:13px; padding:11px 13px; border-radius:11px; background:#0a1424; border:1px solid #16243a;">
+              <span style="width:38px; height:38px; border-radius:8px; background:linear-gradient(135deg,#1db954,#0e6b31); flex:none; display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-weight:800; font-size:14px; color:#06210f;">◧</span>
+              <div style="flex:1; min-width:0;"><div style="font-size:13.5px; color:#eef3f8;">Deep Focus — Quant Flow</div><div style="font-size:11px; color:#5d6b80; margin-top:2px;">142 tracks · low-lyric</div></div>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#4fd977;">▶</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:13px; padding:11px 13px; border-radius:11px; background:#0a1424; border:1px solid #16243a;">
+              <span style="width:38px; height:38px; border-radius:8px; background:linear-gradient(135deg,#3fb4f2,#22557f); flex:none; display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-weight:800; font-size:14px; color:#06101e;">≋</span>
+              <div style="flex:1; min-width:0;"><div style="font-size:13.5px; color:#eef3f8;">Signal Wave — Ambient</div><div style="font-size:11px; color:#5d6b80; margin-top:2px;">98 tracks · 60–70 BPM</div></div>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#4fd977;">▶</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px;">
+            <button onClick="{{ closeSpotify }}" style="flex:none; padding:0 22px; height:46px; border-radius:11px; background:transparent; border:1px solid #2a3c58; color:#8493a8; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; cursor:pointer;" style-hover="border-color:#8493a8; color:#dfe6ee;">Later</button>
+            <button onClick="{{ closeSpotify }}" style="flex:1; display:flex; align-items:center; justify-content:center; gap:9px; height:46px; border-radius:23px; border:none; background:#1db954; color:#06210f; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; letter-spacing:0.03em; cursor:pointer;" style-hover="background:#1ed760;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.59 14.43a.62.62 0 0 1-.86.21c-2.35-1.44-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.21c3.81-.87 7.08-.5 9.72 1.11.29.18.38.57.21.85Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.66-6.79-2.14-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.57 11.24 1.33.36.22.48.7.25 1.07Zm.11-2.84c-3.23-1.92-8.56-2.1-11.64-1.16a.94.94 0 1 1-.54-1.8c3.54-1.07 9.42-.86 13.14 1.35a.94.94 0 0 1-.96 1.61Z"></path></svg>
+              Open Spotify
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ══ COFFEE BREAK MODAL ══ -->
+  <sc-if value="{{ coffeeOpen }}" hint-placeholder-val="">
+    <div style="position:fixed; inset:0; z-index:60; background:rgba(6,12,24,0.82); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:24px;">
+      <div style="width:100%; max-width:480px; border-radius:18px; background:linear-gradient(160deg,#141d2b,#0c1526); border:1px solid #22344f; box-shadow:0 30px 80px rgba(0,0,0,0.6); overflow:hidden; position:relative;">
+        <div style="position:absolute; top:-60px; right:-40px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle, rgba(178,138,102,0.18), transparent 70%); pointer-events:none;"></div>
+
+        <div style="padding:32px 32px 28px; position:relative;">
+          <!-- header -->
+          <div style="display:flex; align-items:center; gap:13px;">
+            <div style="width:46px; height:46px; border-radius:13px; border:1.5px solid rgba(178,138,102,0.5); display:flex; align-items:center; justify-content:center; color:#d9b48f;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"></path><path d="M17 10h2.2a2.3 2.3 0 0 1 0 4.6H17"></path><path d="M8 2.2c-.7.8-.7 1.7 0 2.5m3.5-2.5c-.7.8-.7 1.7 0 2.5"></path></svg>
+            </div>
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.24em; color:#d9b48f;">COFFEE BREAK</div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:800; color:#eef3f8; margin-top:4px; letter-spacing:-0.01em;">Take 15 minutes</div>
+            </div>
+          </div>
+
+          <p style="font-size:14.5px; color:#a4b2c6; line-height:1.7; margin:18px 0 24px;">Coffee is a great excuse to step away from the screen.</p>
+
+          <!-- QuantWave brand block with tickers -->
+          <div style="border-radius:14px; background:#0a1424; border:1px solid #1c2c44; padding:18px 20px; margin-bottom:22px; position:relative; overflow:hidden;">
+            <div style="position:absolute; inset:0; opacity:0.5; background:repeating-linear-gradient(-32deg, rgba(63,180,242,0.045) 0, rgba(63,180,242,0.045) 2px, transparent 2px, transparent 9px); pointer-events:none;"></div>
+            <div style="position:relative;">
+              <!-- logo lockup -->
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+                <div style="display:flex; align-items:baseline; font-family:'JetBrains Mono',monospace; font-weight:800; font-size:18px; letter-spacing:-0.02em;">
+                  <span style="color:#3fb4f2; transform:skewX(-8deg); display:inline-block; margin-right:2px;">/</span><span style="color:#eef3f8;">QWT</span>
+                </div>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.26em; color:#5d6b80;">QUANTWAVE</span>
+                <svg width="60" height="18" viewBox="0 0 60 18" fill="none" style="margin-left:auto;"><polyline points="0,12 8,9 14,13 22,5 30,10 38,3 46,8 54,2 60,6" stroke="#3fb4f2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+              </div>
+              <!-- ticker tape -->
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <span style="display:flex; align-items:baseline; gap:6px; padding:5px 10px; border-radius:7px; background:#0f1a2c; border:1px solid #1c2c44; font-family:'JetBrains Mono',monospace; font-size:11px;"><span style="color:#dfe6ee;">ES</span><span style="color:#5d6b80;">5 240</span><span style="color:#6fcf97;">▲0.42%</span></span>
+                <span style="display:flex; align-items:baseline; gap:6px; padding:5px 10px; border-radius:7px; background:#0f1a2c; border:1px solid #1c2c44; font-family:'JetBrains Mono',monospace; font-size:11px;"><span style="color:#dfe6ee;">NQ</span><span style="color:#5d6b80;">18 910</span><span style="color:#6fcf97;">▲1.08%</span></span>
+                <span style="display:flex; align-items:baseline; gap:6px; padding:5px 10px; border-radius:7px; background:#0f1a2c; border:1px solid #1c2c44; font-family:'JetBrains Mono',monospace; font-size:11px;"><span style="color:#dfe6ee;">BTC</span><span style="color:#5d6b80;">61 240</span><span style="color:#f2665f;">▼0.31%</span></span>
+                <span style="display:flex; align-items:baseline; gap:6px; padding:5px 10px; border-radius:7px; background:#0f1a2c; border:1px solid #1c2c44; font-family:'JetBrains Mono',monospace; font-size:11px;"><span style="color:#dfe6ee;">EUR/USD</span><span style="color:#5d6b80;">1.0842</span><span style="color:#6fcf97;">▲0.12%</span></span>
+              </div>
+            </div>
+          </div>
+
+          <p style="font-size:13.5px; color:#dfe6ee; line-height:1.75; margin:0 0 26px; padding-left:14px; border-left:2px solid #3fb4f2;">Trade the markets with your code, and you can always rest — the code works for you.</p>
+
+          <div style="display:flex; gap:12px;">
+            <button onClick="{{ closeCoffee }}" style="flex:none; padding:0 22px; height:46px; border-radius:11px; background:transparent; border:1px solid #2a3c58; color:#8493a8; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; cursor:pointer;" style-hover="border-color:#8493a8; color:#dfe6ee;">Later</button>
+            <button onClick="{{ closeCoffee }}" style="flex:1; display:flex; align-items:center; justify-content:center; gap:9px; height:46px; border-radius:11px; border:none; background:linear-gradient(90deg,#c79b73,#a87b52); color:#1a1206; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; letter-spacing:0.03em; cursor:pointer;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"></path><path d="M17 10h2.2a2.3 2.3 0 0 1 0 4.6H17"></path></svg>
+              Start break · 15:00
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ══ CONFIRM MODAL (warning before lock) ══ -->
+  <sc-if value="{{ confirmOpen }}" hint-placeholder-val="">
+    <div style="position:fixed; inset:0; z-index:60; background:rgba(6,12,24,0.82); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:24px;">
+      <div style="width:100%; max-width:480px; border-radius:18px; background:linear-gradient(160deg,#111f36,#0c1526); border:1px solid #22344f; box-shadow:0 30px 80px rgba(0,0,0,0.6); overflow:hidden; position:relative;">
+        <div style="position:absolute; top:-50px; right:-50px; width:180px; height:180px; border-radius:50%; background:radial-gradient(circle, rgba(242,160,63,0.16), transparent 70%); pointer-events:none;"></div>
+        <div style="padding:30px 30px 26px; position:relative;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:44px; height:44px; border-radius:12px; border:1.5px solid rgba(242,160,63,0.5); display:flex; align-items:center; justify-content:center; color:#f2a03f;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"></path><path d="M12 10v4"></path><circle cx="12" cy="17.4" r="0.6" fill="currentColor" stroke="none"></circle></svg>
+            </div>
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.24em; color:#f2a03f;">ENGAGE FOCUS LOCK</div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:800; color:#eef3f8; margin-top:4px; letter-spacing:-0.01em;">Are you sure?</div>
+            </div>
+          </div>
+
+          <p style="font-size:14px; color:#a4b2c6; line-height:1.7; margin:20px 0 22px;">For the next <span style="color:#eef3f8; font-family:'JetBrains Mono',monospace;">{{ duration }}</span> you become a slave to <span style="color:#eef3f8; font-family:'JetBrains Mono',monospace;">{{ appName }}</span>. Every other app goes dark. Your only escape is the emergency cancel code below — so choose one you'll remember.</p>
+
+          <div style="display:flex; gap:12px; margin-bottom:22px;">
+            <div style="flex:1; padding:13px 15px; border-radius:11px; background:#0a1424; border:1px solid #1c2c44;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.16em; color:#5d6b80;">APPLICATION</div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:15px; color:#3fb4f2; margin-top:5px;">{{ appName }}</div>
+            </div>
+            <div style="flex:1; padding:13px 15px; border-radius:11px; background:#0a1424; border:1px solid #1c2c44;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.16em; color:#5d6b80;">DURATION</div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:15px; color:#eef3f8; margin-top:5px;">{{ duration }}</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:8px; display:flex; align-items:center; gap:8px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.16em; color:#f2a03f;">EMERGENCY CANCEL CODE</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#5d6b80;">· required</span>
+          </div>
+          <input type="password" value="{{ codeVal }}" onChange="{{ setCode }}" placeholder="min. 4 characters" style="{{ inputStyle }}" style-focus="border-color:#3fb4f2;">
+          <p style="font-size:11.5px; color:#5d6b80; line-height:1.6; margin:9px 0 24px;">This is the ONLY way out before time is up. Write it down. There is no admin override.</p>
+
+          <div style="display:flex; gap:12px;">
+            <button onClick="{{ closeConfirm }}" style="flex:none; padding:0 22px; height:46px; border-radius:11px; background:transparent; border:1px solid #2a3c58; color:#8493a8; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; cursor:pointer;" style-hover="border-color:#8493a8; color:#dfe6ee;">Cancel</button>
+            <button onClick="{{ confirmLock }}" style="{{ confirmBtnStyle }}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>
+              Confirm lock
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ══ LOCK OVERLAY (active) ══ -->
+  <sc-if value="{{ locked }}" hint-placeholder-val="">
+    <div style="position:fixed; inset:0; z-index:70; background:rgba(6,12,24,0.94); backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:center; padding:24px;">
+      <div style="position:absolute; inset:0; opacity:0.3; background:repeating-linear-gradient(-32deg, rgba(111,207,151,0.05) 0, rgba(111,207,151,0.05) 2px, transparent 2px, transparent 10px); pointer-events:none;"></div>
+      <div style="position:relative; text-align:center; max-width:440px;">
+        <div style="width:78px; height:78px; margin:0 auto 26px; border-radius:20px; border:2px solid #6fcf97; display:flex; align-items:center; justify-content:center; color:#6fcf97; box-shadow:0 0 44px rgba(111,207,151,0.26);">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15.2" r="1.3" fill="currentColor" stroke="none"></circle></svg>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.28em; color:#6fcf97;">FOCUS LOCK ACTIVE</div>
+        <h2 style="font-family:'JetBrains Mono',monospace; font-size:28px; font-weight:800; color:#eef3f8; margin:14px 0 12px; letter-spacing:-0.02em;">Locked to {{ appName }}</h2>
+        <p style="font-size:14.5px; color:#8493a8; line-height:1.7; margin:0 0 8px;">Everything except <span style="color:#eef3f8; font-family:'JetBrains Mono',monospace;">{{ appName }}</span> is disabled. Time remaining <span style="color:#eef3f8; font-family:'JetBrains Mono',monospace;">01:58:24</span>.</p>
+        <p style="font-size:12.5px; color:#5d6b80; line-height:1.6; margin:0 0 26px;">Break out early only with your emergency cancel code.</p>
+
+        <div style="display:flex; gap:10px; max-width:360px; margin:0 auto;">
+          <input type="password" value="{{ unlockVal }}" onChange="{{ setUnlock }}" placeholder="emergency code" style="{{ inputStyle }}" style-focus="border-color:#6fcf97;">
+          <button onClick="{{ tryUnlock }}" style="flex:none; padding:0 20px; height:46px; border-radius:11px; background:transparent; border:1px solid #2a3c58; color:#dfe6ee; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; cursor:pointer;" style-hover="border-color:#6fcf97; color:#6fcf97;">Unlock</button>
+        </div>
+        <sc-if value="{{ wrongCode }}" hint-placeholder-val="">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#f2665f; margin-top:14px;">✕ Wrong code — you're still locked in.</div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:960},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#3fb4f2&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#3fb4f2&quot;,&quot;#5f93e0&quot;,&quot;#4fc3d9&quot;],&quot;section&quot;:&quot;Theme&quot;},&quot;restAccent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#5fe0c0&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#5fe0c0&quot;,&quot;#7ad9a0&quot;,&quot;#a68cf2&quot;],&quot;section&quot;:&quot;Theme&quot;}}">
+class Component extends DCLogic {
+  state = {
+    period: 'Day', enforce: false, activeNav: 'Activity', detailTab: 'Summary',
+    confirmOpen: false,   // warning modal
+    coffeeOpen: false,    // coffee break modal
+    spotifyOpen: false,   // spotify recommend modal
+    smartOpen: false,     // smart home scene modal
+    locked: false,        // full lock overlay
+    codeSet: '',          // emergency cancel code chosen at lock time
+    unlockInput: '',      // code typed to break out
+    wrongCode: false,
+    appName: 'Code', duration: '2h 00m',
+    // ── configurable Focus Lock timing ──
+    strictness: 'soft',   // 'soft' | 'balanced' | 'strict'
+    dailyLimitH: 6,       // daily soft target, hours
+    workMin: 50,          // work interval
+    restMin: 10,          // rest interval
+    lockDurMin: 120,      // default Engage-lock duration
+    // ── header time tools ──
+    swRunning: false, swAccum: 0, swStartedAt: 0,
+    timerRunning: false, timerRemain: 300, timerTotal: 300,
+    alarmOn: false, alarmMin: 9*60 + 30,
+  };
+
+  // No componentDidMount: a fresh load starts NO timer, so the page has zero
+  // pending work and reaches idle immediately. A 1s tick is created lazily the
+  // first time the user starts the stopwatch or timer, and cleared the moment
+  // both are idle again — so the preview only stays "busy" while a clock runs.
+  componentWillUnmount() { if (this._iv) { clearInterval(this._iv); this._iv = null; } }
+  _ensureTick() {
+    const need = this.state.swRunning || this.state.timerRunning;
+    if (need && !this._iv) {
+      this._iv = setInterval(() => {
+        this.setState(s => {
+          if (s.timerRunning && s.timerRemain > 0) {
+            const r = s.timerRemain - 1;
+            return { timerRemain: r, timerRunning: r > 0 };
+          }
+          return { swTick: (s.swTick || 0) + 1 }; // nudge re-render for stopwatch
+        }, () => this._ensureTick());
+      }, 1000);
+    } else if (!need && this._iv) {
+      clearInterval(this._iv); this._iv = null;
+    }
+  }
+
+  // ── US market (NYSE) status ── (pure, deterministic, no scheduling)
+  computeMarket() {
+    const HOLIDAYS = new Set([
+      '2026-01-01','2026-01-19','2026-02-16','2026-04-03','2026-05-25',
+      '2026-06-19','2026-07-03','2026-09-07','2026-11-26','2026-12-25',
+    ]);
+    const now = Date.now();
+    this._etFmt = this._etFmt || new Intl.DateTimeFormat('en-US',{ timeZone:'America/New_York', hour12:false,
+      year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit' });
+    const etOffset = (ts) => {
+      const p = Object.fromEntries(this._etFmt.formatToParts(ts).map(x => [x.type, x.value]));
+      const asUTC = Date.UTC(+p.year, +p.month-1, +p.day, +p.hour % 24, +p.minute, +p.second);
+      return { off: (asUTC - ts) / 60000, p };
+    };
+    const { p } = etOffset(now);
+    const y = +p.year, mo = +p.month, d = +p.day, hh = +p.hour % 24, mm = +p.minute;
+    const key = (yy,MM,dd) => `${yy}-${String(MM).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
+    const isTrading = (yy,MM,dd) => {
+      const wd = new Date(Date.UTC(yy,MM-1,dd,12)).getUTCDay();
+      return wd !== 0 && wd !== 6 && !HOLIDAYS.has(key(yy,MM,dd));
+    };
+    const tsFor = (yy,MM,dd,H,Min) => {
+      const guess = Date.UTC(yy,MM-1,dd,H,Min,0);
+      return guess - etOffset(guess).off * 60000;
+    };
+    const OPEN = 9*60+30, CLOSE = 16*60, nowMin = hh*60+mm;
+    const today = isTrading(y,mo,d);
+
+    if (!today) return { status:'off', sub:'CLOSED', value:'Market OFF' };
+    if (nowMin < OPEN)  return { status:'pre',    sub:'OPENS IN',  value:this._fmtGap(tsFor(y,mo,d,9,30)-now) };
+    if (nowMin < CLOSE) return { status:'open',   sub:'CLOSES IN', value:this._fmtGap(tsFor(y,mo,d,16,0)-now) };
+    // after close → next trading day open
+    let nd = new Date(Date.UTC(y,mo-1,d,12));
+    for (let i = 0; i < 10; i++) {
+      nd.setUTCDate(nd.getUTCDate()+1);
+      if (isTrading(nd.getUTCFullYear(), nd.getUTCMonth()+1, nd.getUTCDate())) break;
+    }
+    const nt = tsFor(nd.getUTCFullYear(), nd.getUTCMonth()+1, nd.getUTCDate(), 9, 30);
+    return { status:'closed', sub:'OPENS IN', value:this._fmtGap(nt-now) };
+  }
+  _fmtGap(ms) {
+    let s = Math.max(0, Math.floor(ms/1000));
+    const dd = Math.floor(s/86400); s -= dd*86400;
+    const h = Math.floor(s/3600); s -= h*3600;
+    const m = Math.floor(s/60); s -= m*60;
+    const p2 = (n) => String(n).padStart(2,'0');
+    if (dd > 0) return `${dd}d ${p2(h)}:${p2(m)}`;
+    return `${p2(h)}:${p2(m)}:${p2(s)}`;
+  }
+
+  renderVals() {
+    const accent = this.props.accent ?? '#3fb4f2';
+    const rest = this.props.restAccent ?? '#5fe0c0';
+    const media = '#a68cf2';
+    const uncat = '#4a5a72';
+
+    // ── sidebar nav ──
+    const navDefs = [
+      { icon: '◆', label: 'Activity', badge: '' },
+      { icon: '≋', label: 'Timeline', badge: '' },
+      { icon: '◷', label: 'Categories', badge: '' },
+      { icon: '⏻', label: 'Focus Lock', badge: 'ON' },
+      { icon: '▤', label: 'Reports', badge: '' },
+      { icon: '⚙', label: 'Settings', badge: '' },
+    ];
+    const nav = navDefs.map(n => {
+      const active = n.label === this.state.activeNav;
+      return {
+        ...n,
+        onClick: () => this.setState({ activeNav: n.label }),
+        style: [
+          'display:flex','align-items:center','gap:12px','padding:10px 12px',
+          'border-radius:10px','cursor:pointer','transition:background .12s',
+          active ? 'background:rgba(63,180,242,0.12)' : 'background:transparent',
+          active ? 'color:#eef3f8' : 'color:#8493a8',
+          active ? 'box-shadow:inset 2px 0 0 '+accent : '',
+        ].join(';'),
+      };
+    });
+
+    // ── period segmented ──
+    const periods = ['Day','Week','Month'].map(label => {
+      const on = this.state.period === label;
+      return {
+        label,
+        onClick: () => this.setState({ period: label }),
+        style: [
+          'border:none','cursor:pointer','padding:0 16px','height:30px',
+          'border-radius:7px',"font-family:'JetBrains Mono',monospace",
+          'font-size:12px','font-weight:600',
+          on ? 'background:'+accent : 'background:transparent',
+          on ? 'color:#06101e' : 'color:#8493a8',
+        ].join(';'),
+      };
+    });
+
+    // ── enforce toggle ──
+    const on = this.state.enforce;
+    const enforceTrackStyle = [
+      'width:44px','height:24px','border-radius:20px','position:relative',
+      'transition:background .15s','display:inline-block',
+      on ? 'background:'+accent : 'background:#22344f',
+    ].join(';');
+    const enforceKnobStyle = [
+      'position:absolute','top:3px','width:18px','height:18px','border-radius:50%',
+      'background:#fff','transition:left .15s',
+      on ? 'left:23px' : 'left:3px',
+    ].join(';');
+
+    // ── lock button + badge ──
+    const locked = this.state.locked;
+    const lockBtnStyle = [
+      'flex:none','display:flex','align-items:center','gap:8px',
+      'padding:0 18px','height:40px','border-radius:10px','border:none','cursor:pointer',
+      "font-family:'JetBrains Mono',monospace",'font-size:12.5px','font-weight:700',
+      'letter-spacing:0.03em',
+      locked ? 'background:#6fcf97' : 'background:linear-gradient(90deg,#6fcf97,#4fae7a)',
+      'color:#0a1f14',
+    ].join(';');
+    const lockBadgeStyle = [
+      "font-family:'JetBrains Mono',monospace",'font-size:10px','font-weight:700',
+      'padding:2px 8px','border-radius:20px',
+      locked ? 'background:rgba(111,207,151,0.2);color:#6fcf97'
+             : 'background:rgba(95,224,192,0.16);color:'+rest,
+    ].join(';');
+
+    // ── data ──
+    const cats = [
+      { name: 'Work', color: accent, pctLabel: '58%', pct: 58 },
+      { name: 'Communication', color: rest, pctLabel: '14%', pct: 14 },
+      { name: 'Media', color: media, pctLabel: '16%', pct: 16 },
+      { name: 'Uncategorized', color: uncat, pctLabel: '12%', pct: 12 },
+    ];
+    // donut conic gradient
+    let acc = 0; const stops = [];
+    cats.forEach(c => { const a=acc, b=acc+c.pct; stops.push(`${c.color} ${a}% ${b}%`); acc=b; });
+    const donutBg = `conic-gradient(${stops.join(',')})`;
+
+    const apps = [
+      { rank:'01', name:'Code',    time:'3h 05m', pct:100, color:accent },
+      { rank:'02', name:'Chrome',  time:'1h 40m', pct:54,  color:media },
+      { rank:'03', name:'Terminal',time:'0h 42m', pct:23,  color:accent },
+      { rank:'04', name:'Slack',   time:'0h 28m', pct:15,  color:rest },
+      { rank:'05', name:'Spotify', time:'0h 17m', pct:9,   color:media },
+    ];
+    const titles = [
+      { title:'main.rs — aw-server-rust', app:'Code', time:'1h 12m', color:accent },
+      { title:'Pull requests · ZooY108/activitywatch', app:'Chrome', time:'0h 44m', color:media },
+      { title:'zsh — 82×40', app:'Terminal', time:'0h 33m', color:accent },
+      { title:'#dev-general', app:'Slack', time:'0h 22m', color:rest },
+      { title:'Rust in 100 Seconds — YouTube', app:'Chrome', time:'0h 19m', color:media },
+    ];
+
+    // timeline segments across 24h (left%/width%)
+    const segRaw = [
+      [33,6,accent],[39,2,rest],[41,10,accent],[51,3,media],[54,7,accent],
+      [61,2,rest],[63,9,accent],[72,4,media],[76,5,accent],[81,2,rest],
+      [83,6,accent],[89,3,media],
+    ];
+    const segments = segRaw.map(([l,w,c]) => ({ left:l, width:w, color:c }));
+
+    // ── confirm modal: emergency code required ──
+    const code = this.state.codeSet;
+    const canConfirm = code.trim().length >= 4;
+    const confirmBtnStyle = [
+      'flex:1','display:flex','align-items:center','justify-content:center','gap:8px',
+      'height:46px','border-radius:11px','border:none',
+      "font-family:'JetBrains Mono',monospace",'font-size:13px','font-weight:700','letter-spacing:0.03em',
+      canConfirm ? 'cursor:pointer' : 'cursor:not-allowed',
+      canConfirm ? 'background:linear-gradient(90deg,#6fcf97,#4fae7a);color:#0a1f14'
+                 : 'background:#1a2740;color:#4a5a72',
+    ].join(';');
+    const inputStyle = [
+      'width:100%','height:46px','padding:0 16px','border-radius:11px',
+      'background:#0a1424','border:1px solid #22344f','color:#eef3f8',
+      "font-family:'JetBrains Mono',monospace",'font-size:15px','letter-spacing:0.14em','outline:none',
+    ].join(';');
+
+    // ── view switching ──
+    const activeNav = this.state.activeNav;
+    const showActivity = activeNav === 'Activity';
+    const showSettings = activeNav === 'Settings';
+
+    // ── settings: strictness ──
+    const st = this.state.strictness;
+    const strictDefs = [
+      { id:'soft',     label:'Soft',     tag:'default', desc:'Gentle reminders only. Nothing ever locks unless you press Engage yourself.' },
+      { id:'balanced', label:'Balanced', tag:'',        desc:'Reminders, plus a nudge to lock once you pass your daily target. You decide.' },
+      { id:'strict',   label:'Strict',   tag:'hard',    desc:'Auto-locks to one app at your daily target. For when you won’t stop on your own.' },
+    ];
+    const strictColor = { soft: rest, balanced: accent, strict: '#f2a03f' }[st];
+    const strictOptions = strictDefs.map(o => {
+      const on = o.id === st;
+      const c = { soft: rest, balanced: accent, strict: '#f2a03f' }[o.id];
+      return {
+        ...o,
+        onClick: () => this.setState({ strictness: o.id, enforce: o.id !== 'soft' }),
+        cardStyle: [
+          'display:flex','flex-direction:column','gap:10px','padding:18px','border-radius:14px','cursor:pointer',
+          'transition:border-color .12s,background .12s',
+          on ? 'background:rgba(63,180,242,0.06)' : 'background:#0f1a2c',
+          on ? 'border:1.5px solid '+c : 'border:1px solid #1c2c44',
+        ].join(';'),
+        dotStyle: [
+          'width:16px','height:16px','border-radius:50%','flex:none',
+          on ? 'border:5px solid '+c : 'border:2px solid #33475f',
+          'background:'+(on?'#0a1424':'transparent'),
+        ].join(';'),
+        labelColor: on ? '#eef3f8' : '#dfe6ee',
+        tagStyle: [
+          "font-family:'JetBrains Mono',monospace",'font-size:9px','font-weight:700','letter-spacing:0.14em',
+          'padding:2px 7px','border-radius:20px','background:'+(o.id==='strict'?'rgba(242,160,63,0.16)':'rgba(95,224,192,0.16)'),
+          'color:'+(o.id==='strict'?'#f2a03f':rest),
+        ].join(';'),
+      };
+    });
+
+    // ── settings: steppers ──
+    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const bump=(key,dir,a,b,step)=>()=>this.setState(s=>({ [key]: clamp(s[key]+dir*step,a,b) }));
+    const fmtMin=(m)=>{ const h=Math.floor(m/60), mm=m%60; return h? `${h}h ${String(mm).padStart(2,'0')}m` : `${mm}m`; };
+
+    const strictNote = {
+      soft:'Reminder mode. Your machine will never lock on its own — perfect for long, self-directed work days.',
+      balanced:'You get a clear prompt at your daily target, but the choice to lock is always yours.',
+      strict:'The machine will lock to a single app when you reach your daily target. Use this only if you truly need the guard rails.',
+    }[st];
+
+    // ── detail sub-tabs (Summary / Window / Browser / Editor) ──
+    const dt = this.state.detailTab;
+    const detailTabs = ['Summary','Window','Browser','Editor'].map(label => {
+      const on = dt === label;
+      return {
+        label,
+        onClick: () => this.setState({ detailTab: label }),
+        style: [
+          'border:none','cursor:pointer','padding:0 16px','height:34px','border-radius:8px',
+          "font-family:'JetBrains Mono',monospace",'font-size:12.5px','font-weight:600',
+          on ? 'background:'+accent+';color:#06101e' : 'background:transparent;color:#8493a8',
+        ].join(';'),
+      };
+    });
+    const PANELS = {
+      Summary: [
+        { title:'TOP APPLICATIONS', rows:[
+          { rank:'01', label:'Code',     sub:'', time:'3h 05m', pct:100, color:accent },
+          { rank:'02', label:'Chrome',   sub:'', time:'1h 40m', pct:54,  color:media },
+          { rank:'03', label:'Terminal', sub:'', time:'0h 42m', pct:23,  color:accent },
+          { rank:'04', label:'Slack',    sub:'', time:'0h 28m', pct:15,  color:rest },
+          { rank:'05', label:'Spotify',  sub:'', time:'0h 17m', pct:9,   color:media },
+        ]},
+        { title:'TOP WINDOW TITLES', rows:[
+          { rank:'', label:'main.rs — aw-server-rust', sub:'Code',   time:'1h 12m', pct:100, color:accent },
+          { rank:'', label:'Pull requests · activitywatch', sub:'Chrome', time:'0h 44m', pct:61, color:media },
+          { rank:'', label:'zsh — 82×40', sub:'Terminal', time:'0h 33m', pct:46, color:accent },
+          { rank:'', label:'#dev-general', sub:'Slack', time:'0h 22m', pct:31, color:rest },
+          { rank:'', label:'Rust in 100 Seconds — YouTube', sub:'Chrome', time:'0h 19m', pct:26, color:media },
+        ]},
+      ],
+      Window: [
+        { title:'TOP WINDOWS', rows:[
+          { rank:'', label:'main.rs — aw-server-rust', sub:'Code · 34 focus switches', time:'1h 12m', pct:100, color:accent },
+          { rank:'', label:'query.rs — aw-server-rust', sub:'Code · 21 switches', time:'0h 38m', pct:53, color:accent },
+          { rank:'', label:'zsh — 82×40', sub:'Terminal · 48 switches', time:'0h 33m', pct:46, color:rest },
+          { rank:'', label:'Settings — QuantWatch', sub:'Chrome · 12 switches', time:'0h 15m', pct:21, color:media },
+          { rank:'', label:'Finder', sub:'System · 9 switches', time:'0h 07m', pct:10, color:uncat },
+        ]},
+        { title:'BY APPLICATION', rows:[
+          { rank:'01', label:'Code',     sub:'2 windows', time:'3h 05m', pct:100, color:accent },
+          { rank:'02', label:'Chrome',   sub:'6 windows', time:'1h 40m', pct:54,  color:media },
+          { rank:'03', label:'Terminal', sub:'1 window',  time:'0h 42m', pct:23,  color:rest },
+          { rank:'04', label:'Slack',    sub:'1 window',  time:'0h 28m', pct:15,  color:rest },
+          { rank:'05', label:'Finder',   sub:'3 windows', time:'0h 07m', pct:4,   color:uncat },
+        ]},
+      ],
+      Browser: [
+        { title:'TOP DOMAINS', rows:[
+          { rank:'01', label:'github.com',        sub:'', time:'0h 52m', pct:100, color:media },
+          { rank:'02', label:'youtube.com',       sub:'', time:'0h 24m', pct:46,  color:'#f2665f' },
+          { rank:'03', label:'docs.rs',           sub:'', time:'0h 18m', pct:35,  color:accent },
+          { rank:'04', label:'stackoverflow.com', sub:'', time:'0h 11m', pct:21,  color:'#f2a03f' },
+          { rank:'05', label:'mail.google.com',   sub:'', time:'0h 06m', pct:12,  color:rest },
+        ]},
+        { title:'TOP PAGES', rows:[
+          { rank:'', label:'Pull requests · ZooY108/activitywatch', sub:'github.com', time:'0h 22m', pct:100, color:media },
+          { rank:'', label:'Rust in 100 Seconds', sub:'youtube.com', time:'0h 19m', pct:86, color:'#f2665f' },
+          { rank:'', label:'std::collections — Rust', sub:'docs.rs', time:'0h 14m', pct:64, color:accent },
+          { rank:'', label:'Issues · aw-server-rust', sub:'github.com', time:'0h 12m', pct:55, color:media },
+          { rank:'', label:'How to merge submodules', sub:'stackoverflow.com', time:'0h 08m', pct:36, color:'#f2a03f' },
+        ]},
+      ],
+      Editor: [
+        { title:'TOP FILES', rows:[
+          { rank:'', label:'main.rs', sub:'aw-server-rust', time:'1h 12m', pct:100, color:accent },
+          { rank:'', label:'query.rs', sub:'aw-server-rust', time:'0h 38m', pct:53, color:accent },
+          { rank:'', label:'Settings.vue', sub:'aw-webui', time:'0h 26m', pct:36, color:rest },
+          { rank:'', label:'styles.css', sub:'aw-webui', time:'0h 14m', pct:19, color:media },
+          { rank:'', label:'README.md', sub:'activitywatch', time:'0h 09m', pct:12, color:uncat },
+        ]},
+        { title:'LANGUAGES', rows:[
+          { rank:'01', label:'Rust',     sub:'aw-server-rust', time:'1h 50m', pct:100, color:accent },
+          { rank:'02', label:'Vue',      sub:'aw-webui', time:'0h 34m', pct:31, color:rest },
+          { rank:'03', label:'CSS',      sub:'aw-webui', time:'0h 14m', pct:13, color:media },
+          { rank:'04', label:'Markdown', sub:'docs', time:'0h 09m', pct:8, color:uncat },
+          { rank:'05', label:'TOML',     sub:'config', time:'0h 05m', pct:5, color:'#f2a03f' },
+        ]},
+      ],
+    };
+    const panels = PANELS[dt] || PANELS.Summary;
+
+    // ── header time tools ──
+    const pad = (n) => String(n).padStart(2,'0');
+    const fmtClock = (secs) => {
+      secs = Math.max(0, Math.floor(secs));
+      const h = Math.floor(secs/3600), m = Math.floor((secs%3600)/60), s = secs%60;
+      return h ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    };
+    const swElapsed = (this.state.swAccum + (this.state.swRunning ? Date.now()-this.state.swStartedAt : 0)) / 1000;
+    const alMin = this.state.alarmMin;
+    const alarmTrackStyle = ['width:40px','height:22px','border-radius:20px','position:relative','display:inline-block','transition:background .15s', this.state.alarmOn ? 'background:'+accent : 'background:#22344f'].join(';');
+    const alarmKnobStyle = ['position:absolute','top:3px','width:16px','height:16px','border-radius:50%','background:#fff','transition:left .15s', this.state.alarmOn ? 'left:21px' : 'left:3px'].join(';');
+    const clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+    return {
+      nav, periods, cats, donutBg, apps, titles, segments,
+      showActivity, showSettings,
+      detailTabs, panelL: panels[0], panelR: panels[1],
+      // stopwatch
+      swLabel: fmtClock(swElapsed), swIcon: this.state.swRunning ? '⏸' : '▶',
+      swToggle: () => this.setState(s => s.swRunning
+        ? { swRunning:false, swAccum: s.swAccum + (Date.now()-s.swStartedAt) }
+        : { swRunning:true, swStartedAt: Date.now() }, () => this._ensureTick()),
+      swReset: () => this.setState({ swRunning:false, swAccum:0, swStartedAt:0 }, () => this._ensureTick()),
+      // timer
+      timerLabel: fmtClock(this.state.timerRemain), timerIcon: this.state.timerRunning ? '⏸' : '▶',
+      timerToggle: () => this.setState(s => {
+        if (s.timerRemain <= 0) return { timerRemain: s.timerTotal, timerRunning: true };
+        return { timerRunning: !s.timerRunning };
+      }, () => this._ensureTick()),
+      timerReset: () => this.setState(s => ({ timerRunning:false, timerRemain: s.timerTotal }), () => this._ensureTick()),
+      timerDec: () => this.setState(s => { const t = clampN(s.timerTotal-60,60,3600); return { timerTotal:t, timerRemain: s.timerRunning ? s.timerRemain : t }; }),
+      timerInc: () => this.setState(s => { const t = clampN(s.timerTotal+60,60,3600); return { timerTotal:t, timerRemain: s.timerRunning ? s.timerRemain : t }; }),
+      // alarm
+      alarmLabel: `${pad(Math.floor(alMin/60))}:${pad(alMin%60)}`,
+      alarmOn: this.state.alarmOn,
+      alarmTrackStyle, alarmKnobStyle,
+      alarmToggle: () => this.setState(s => ({ alarmOn: !s.alarmOn })),
+      alarmDec: () => this.setState(s => ({ alarmMin: (s.alarmMin - 15 + 1440) % 1440 })),
+      alarmInc: () => this.setState(s => ({ alarmMin: (s.alarmMin + 15) % 1440 })),
+      // US market status — computed once per render, guarded, no scheduling
+      ...(() => {
+        let mk; try { mk = this.computeMarket(); } catch (e) { mk = { status:'pre', sub:'OPENS IN', value:'--:--:--' }; }
+        const col = { off:'#f2665f', open:'#6fcf97', pre:'#3fb4f2', closed:'#3fb4f2' }[mk.status];
+        return { marketSub: mk.sub, marketValue: mk.value, marketColor: col,
+                 marketDotStyle: `width:7px;height:7px;border-radius:50%;background:${col};box-shadow:0 0 8px ${col};flex:none;` };
+      })(),
+      strictOptions, strictColor, strictNote,
+      dailyLimitLabel: `${this.state.dailyLimitH}h 00m`,
+      workLabel: `${this.state.workMin} min`,
+      restLabel: `${this.state.restMin} min`,
+      lockDurLabel: fmtMin(this.state.lockDurMin),
+      decDaily: bump('dailyLimitH',-1,1,18,1), incDaily: bump('dailyLimitH',1,1,18,1),
+      decWork: bump('workMin',-1,15,120,5),   incWork: bump('workMin',1,15,120,5),
+      decRest: bump('restMin',-1,5,60,5),      incRest: bump('restMin',1,5,60,5),
+      decLock: bump('lockDurMin',-1,15,480,15),incLock: bump('lockDurMin',1,15,480,15),
+      locked, lockGlow: locked ? 'rgba(111,207,151,0.2)' : 'rgba(63,180,242,0.14)',
+      enforceTrackStyle, enforceKnobStyle,
+      toggleEnforce: () => this.setState(s => ({ enforce: !s.enforce })),
+      lockBtnStyle, lockBadgeStyle,
+      lockBtnLabel: locked ? 'Locked' : 'Engage lock',
+      lockBadgeText: locked ? 'LOCKED' : 'MANUAL',
+      // modal state + handlers
+      confirmOpen: this.state.confirmOpen,
+      appName: this.state.appName,
+      duration: this.state.duration,
+      codeVal: code,
+      unlockVal: this.state.unlockInput,
+      wrongCode: this.state.wrongCode,
+      confirmBtnStyle, inputStyle,
+      openConfirm: () => { if (!this.state.locked) this.setState({ confirmOpen: true }); },
+      closeConfirm: () => this.setState({ confirmOpen: false }),
+      coffeeOpen: this.state.coffeeOpen,
+      openCoffee: () => this.setState({ coffeeOpen: true }),
+      closeCoffee: () => this.setState({ coffeeOpen: false }),
+      spotifyOpen: this.state.spotifyOpen,
+      openSpotify: () => this.setState({ spotifyOpen: true }),
+      closeSpotify: () => this.setState({ spotifyOpen: false }),
+      smartOpen: this.state.smartOpen,
+      openSmart: () => this.setState({ smartOpen: true }),
+      closeSmart: () => this.setState({ smartOpen: false }),
+      setCode: (e) => this.setState({ codeSet: e.target.value }),
+      confirmLock: () => {
+        if (this.state.codeSet.trim().length >= 4)
+          this.setState({ locked: true, confirmOpen: false, unlockInput: '', wrongCode: false });
+      },
+      setUnlock: (e) => this.setState({ unlockInput: e.target.value, wrongCode: false }),
+      tryUnlock: () => {
+        if (this.state.unlockInput === this.state.codeSet && this.state.codeSet.length)
+          this.setState({ locked: false, unlockInput: '', codeSet: '', wrongCode: false });
+        else this.setState({ wrongCode: true });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{{const Y=new URLSearchParams(location.search).get("theme");if(Y==="light"||Y==="dark"){document.documentElement.dataset.theme=Y}}{const Y=()=>{try{if(document.querySelector('meta[name="color-scheme"]'))return;const k=getComputedStyle(document.documentElement).getPropertyValue("color-scheme").trim();if(k&&k!=="normal")return;const w=(X)=>{if(!X)return null;const F=getComputedStyle(X).backgroundColor.match(/^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s/]+([\d.]+%?))?\s*\)$/);if(!F)return null;const K=F[4]==null?1:parseFloat(F[4])/(F[4].endsWith("%")?100:1);if(K<0.99)return null;return[+F[1],+F[2],+F[3]]};const U=w(document.body)||w(document.documentElement);if(!U)return;const x=(X)=>{const F=X/255;return F<=0.04045?F/12.92:((F+0.055)/1.055)**2.4};const D=0.2126*x(U[0])+0.7152*x(U[1])+0.0722*x(U[2]);document.documentElement.style.setProperty("color-scheme",D<0.4?"dark":"light")}catch{}};if(document.readyState==="complete")Y();else window.addEventListener("load",Y)}var _=["https://claude.ai","https://preview.claude.ai","https://c79f98db-05e2-46cb-b7c8-6201e94da211.claudeusercontent.com"];var v=true;var P=30000;var h=3000;document.addEventListener("DOMContentLoaded",()=>{const Y=window.Babel;const k="om-src-id";if(Y&&Y.registerPlugin&&!(Y.availablePlugins&&Y.availablePlugins[k])){Y.registerPlugin(k,({types:D})=>({visitor:{JSXOpeningElement(X,F){const K=X.node;if(K.name&&K.name.type==="JSXMemberExpression")return;for(let z=0;z<K.attributes.length;z++){const V=K.attributes[z];if(V.type==="JSXAttribute"&&V.name&&V.name.name==="data-om-id")return}const B=F.file&&F.file.opts&&F.file.opts.filename||"?";const A=K.loc&&K.loc.start;const J=`jsx:${B}:${K.start??0}:${A?A.line:0}:${A?A.column+1:0}`;K.attributes.push(D.jsxAttribute(D.jsxIdentifier("data-om-id"),D.stringLiteral(J)))}}}))}const w="om-text-extract";let U=false;if(v&&Y&&Y.registerPlugin&&!(Y.availablePlugins&&Y.availablePlugins[w])){const D=window.React;if(D&&D.useSyncExternalStore&&D.createElement){U=true;const X={};const F=new Set;let K=0;window.__omTextO=X;window.__omTextSet=(J)=>{for(const z in J){const V=J[z];if(V==null)delete X[z];else X[z]=V}K++;F.forEach((z)=>z())};const B=(J)=>{F.add(J);return()=>F.delete(J)};const A=()=>K;window.__OmT=function J(z){D.useSyncExternalStore(B,A,A);return D.createElement("span",{"data-om-text":z.i,className:"__om-t"},z.i in X?X[z.i]:z.children)};Y.registerPlugin(w,({types:J})=>{const z={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const V={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const W=(Z,H)=>J.logicalExpression("??",J.memberExpression(J.logicalExpression("||",J.memberExpression(J.identifier("window"),J.identifier("__omTextO")),J.objectExpression([])),J.stringLiteral(Z),true),H);const Q=(Z)=>Z.file&&Z.file.opts&&Z.file.opts.filename||"?";const j=(Z)=>Z.file&&Z.file.code||"";const G=(Z,H)=>{const N=($)=>$&&$.start!=null&&$.end!=null&&($.type==="StringLiteral"||$.type==="TemplateLiteral"&&$.expressions.length===0)?[$.start,$.end]:null;const L=N(H);if(L)return L;if(H&&H.type==="Identifier"){const $=Z.scope.getBinding(H.name);if($&&$.constant&&$.path.node.type==="VariableDeclarator"){return N($.path.node.init)}}return null};const R=(Z,H,N)=>{const L=Z.node;let $=false;const M=(q,E)=>{$=true;return J.jsxElement(J.jsxOpeningElement(J.jsxIdentifier("__OmT"),[J.jsxAttribute(J.jsxIdentifier("i"),J.stringLiteral(q))],false),J.jsxClosingElement(J.jsxIdentifier("__OmT")),[E],false)};const C=L.children.map((q)=>{if(q.type==="JSXText"){if(q.start==null||q.end==null)return q;const E=N.slice(q.start,q.end);const f=E.length-E.trimStart().length;const I=E.length-E.trimEnd().length;if(f+I>=E.length)return q;return M(`txt:${H}:${q.start+f}:${q.end-I}`,q)}if(q.type==="JSXExpressionContainer"){const E=G(Z,q.expression);if(E)return M(`str:${H}:${E[0]}:${E[1]}`,q)}return q});if($)L.children=C};return{visitor:{JSXOpeningElement(Z,H){const N=Z.node;const L=Q(H);const $={};for(let M=0;M<N.attributes.length;M++){const C=N.attributes[M];if(C.type!=="JSXAttribute"||!C.name)continue;const q=C.name.name;if(!V[q])continue;if(!C.value||C.value.type!=="StringLiteral")continue;if(C.value.start==null||C.value.end==null)continue;const E=`txt:${L}:${C.value.start}:${C.value.end}`;$[q]=E;C.value=J.jsxExpressionContainer(W(E,J.stringLiteral(C.value.value)))}if(Object.keys($).length){N.attributes.push(J.jsxAttribute(J.jsxIdentifier("data-om-text-attrs"),J.stringLiteral(JSON.stringify($))))}},JSXElement(Z,H){const N=Z.node.openingElement;const L=N&&N.name&&N.name.name;if(L==="__OmT")return;if(typeof L==="string"&&z[L])return;R(Z,Q(H),j(H))},JSXFragment(Z,H){R(Z,Q(H),j(H))}}}})}}const x=U?["transform-react-jsx-source",k,w]:["transform-react-jsx-source",k];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((D,X)=>{const F=D.getAttribute("data-plugins")||"";const K=x.filter((B)=>F.indexOf(B)<0);if(K.length){D.setAttribute("data-plugins",F?`${F},${K.join(",")}`:K.join(","))}if(!D.hasAttribute("data-filename")){D.setAttribute("data-filename",D.getAttribute("src")||`inline-${X}`)}})});var S=window.parent;if(S&&S!==window){const Y=(J,z)=>{try{S.postMessage({__omelette_log:true,type:J,data:z},"*")}catch{}};["log","warn","error"].forEach((J)=>{const z=console[J];console[J]=(...V)=>{const W=V.map((Q)=>{try{return typeof Q==="object"?JSON.stringify(Q):String(Q)}catch{try{return String(Q)}catch{return"[unstringifiable]"}}}).join(" ");Y(J,W);z.apply(console,V)}});window.addEventListener("error",(J)=>{const z=J.target;if(z&&z!==window&&z.tagName){const V=z.src||z.href||"";Y("resource_error",`${z.tagName} failed to load: ${V}`)}else{Y("error",`${J.message||"Unknown error"} at ${J.filename||"?"}:${J.lineno||0}:${J.colno||0}`)}},true);window.addEventListener("unhandledrejection",(J)=>{const z=J.reason;const V=z instanceof Error?`${z.message} ${z.stack}`:String(z);Y("error",`Unhandled rejection: ${V}`)});const k=()=>{try{S.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(window.ResizeObserver)new ResizeObserver(k).observe(document.documentElement);const w=()=>{k();if(!document.querySelector('script[type="text/babel"],script[type="text/jsx"]'))return;const J=()=>document.getElementById("root")||document.querySelector("body > div[id]");const z=J()?.firstElementChild??null;let V=0;const W=()=>{const Q=J();if(Q&&Q.firstElementChild!==z||++V>30){k();return}setTimeout(W,100)};setTimeout(W,100)};if(document.readyState==="complete")w();else window.addEventListener("load",w);const U={};let x=0;const D=(J)=>new Promise((z,V)=>{if(!_.length){V(new Error("claude.complete: no parent origin"));return}const W=`c${++x}`;const Q=()=>setTimeout(()=>{delete U[W];V(new Error(`claude.complete: no data for ${P/1000}s`))},P);const j=Q();U[W]={resolve:z,reject:V,text:"",t:j,arm:Q};try{for(const G of _){S.postMessage({__om_api:true,id:W,body:J},G)}}catch(G){clearTimeout(j);delete U[W];V(G)}});const X=8;const F=async(J,z)=>{if(!Array.isArray(J.messages)){throw new Error("claude.complete: tools require a messages array")}const V=J.messages.slice();const W={...J,tools:J.tools.map((G)=>{if(G===null||typeof G!=="object")return G;const R={};for(const Z of Object.keys(G)){if(typeof G[Z]!=="function")R[Z]=G[Z]}return R})};const Q=W.tool_choice;const j=Q!=null&&(Q.type==="any"||Q.type==="tool")?{...W,tool_choice:Q.disable_parallel_tool_use!==undefined?{type:"auto",disable_parallel_tool_use:Q.disable_parallel_tool_use}:{type:"auto"}}:W;for(let G=0;G<X;G++){const R=await D({...G===0?W:j,messages:V});const Z=R.message;const H=Z&&Array.isArray(Z.content)?Z.content:null;const N=H?H.filter(($)=>$?.type==="tool_use"):[];if(Z?.stop_reason!=="tool_use"||N.length===0){return R.text}const L=[];for(const $ of N){const M=z.get($.name);if(!M){L.push({type:"tool_result",tool_use_id:$.id,content:`no handler for tool "${$.name}"`,is_error:true});continue}try{const C=await M($.input);const q=typeof C==="string"?C:A(C)??"";L.push({type:"tool_result",tool_use_id:$.id,content:q})}catch(C){L.push({type:"tool_result",tool_use_id:$.id,content:String(C?.message??C??"tool handler failed"),is_error:true})}}V.push({role:"assistant",content:H},{role:"user",content:L})}throw new Error(`claude.complete: exceeded ${X} tool turns`)};window.claude={complete(J){const z=J;if(z!==null&&typeof z==="object"&&Array.isArray(z.tools)&&z.tools.some((V)=>V!==null&&typeof V==="object"&&typeof V.run==="function")){const V=new Map;for(const W of z.tools){if(W!==null&&typeof W==="object"&&typeof W.run==="function"){V.set(String(W.name),W.run)}}return F(z,V)}return D(J).then((V)=>V.text)}};const K={};let B=0;window.omelette={writeFile:(J,z)=>new Promise((V,W)=>{if(!_.length){V();return}const Q=`f${++B}`;const j=setTimeout(()=>{delete K[Q];V()},h);K[Q]={resolve:V,reject:W,t:j};try{for(const G of _){S.postMessage({__om_file:true,id:Q,op:"write",path:J,content:z},G)}}catch{clearTimeout(j);delete K[Q];V()}})};const A=(J)=>{try{return JSON.stringify(J)}catch{return JSON.stringify(String(J))}};window.addEventListener("message",(J)=>{if(_.indexOf(J.origin)<0)return;if(J.source!==S)return;const z=J.data;if(!z)return;if(z.type==="omelette-preview-refresh"){if(typeof z.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(z.token))return;const Q=Math.max(1,Math.floor((z.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+z.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+Q;return}if(z.__om_file_r){const Q=K[z.id];if(!Q)return;clearTimeout(Q.t);delete K[z.id];if(z.ok)Q.resolve();else Q.reject(new Error(z.error||"write failed"));return}if(z.__om_api_r){const Q=U[z.id];if(!Q)return;if(z.error!=null){clearTimeout(Q.t);delete U[z.id];Q.reject(new Error(z.error));return}if(z.chunk!=null){clearTimeout(Q.t);Q.t=Q.arm();Q.text+=z.chunk;return}if(z.done){clearTimeout(Q.t);delete U[z.id];Q.resolve({text:z.text!=null?z.text:Q.text,message:z.message});return}return}if(!z.__om_eval)return;const V=z;const W=(Q)=>{J.source.postMessage({...Q,__om_eval_r:1,id:V.id},J.origin)};try{const Q=(0,eval)(V.code);if(Q&&typeof Q.then==="function"){Q.then((j)=>W({ok:1,v:A(j)}),(j)=>W({ok:0,e:String(j)}))}else{W({ok:1,v:A(Q)})}}catch(Q){W({ok:0,e:String(Q)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; }
+  * { box-sizing: border-box; }
+</style>
+</helmet>
+<div style="min-height:100vh; background:#0a1220; font-family:'JetBrains Mono',ui-monospace,monospace; color:#dfe6ee; padding:64px 56px 96px;">
+
+  <div style="max-width:1120px; margin:0 auto;">
+
+    <div style="display:flex; align-items:baseline; gap:14px; color:#5fb3ee; font-size:13px; letter-spacing:0.34em; font-weight:500; margin-bottom:8px;">
+      <span style="color:#5fb3ee;">03</span>
+      <span style="color:#7c8ba0;">APP ICONS · SYSTEM</span>
+    </div>
+    <h1 style="font-size:52px; line-height:1.02; font-weight:800; margin:0 0 14px; letter-spacing:-0.01em; color:#eef3f8;">App icons.</h1>
+    <p style="max-width:560px; margin:0 0 56px; font-size:15px; line-height:1.7; color:#8493a8;">Master art is full-bleed, no baked corners — the platform applies the mask. One accent, mono glyph, signal-wave field. Legible down to 29pt.</p>
+
+    <!-- Hero row: square + round masters -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-bottom:56px;">
+
+      <!-- iOS square -->
+      <div style="background:#0f1a2c; border:1px solid #1c2c44; border-radius:20px; padding:40px 40px 32px; display:flex; flex-direction:column; align-items:center;">
+        <div style="width:280px; height:280px; border-radius:63px; overflow:hidden; box-shadow:0 20px 48px rgba(0,0,0,0.5); position:relative;">
+          {{ iconSquare }}
+        </div>
+        <div style="margin-top:28px; text-align:center;">
+          <div style="font-size:15px; font-weight:700; letter-spacing:0.04em; color:#eef3f8;">iOS · Squircle</div>
+          <div style="font-size:12px; color:#7c8ba0; margin-top:6px; letter-spacing:0.06em;">1024×1024 · superellipse mask</div>
+        </div>
+      </div>
+
+      <!-- Android round -->
+      <div style="background:#0f1a2c; border:1px solid #1c2c44; border-radius:20px; padding:40px 40px 32px; display:flex; flex-direction:column; align-items:center;">
+        <div style="width:280px; height:280px; border-radius:50%; overflow:hidden; box-shadow:0 20px 48px rgba(0,0,0,0.5); position:relative;">
+          {{ iconRound }}
+        </div>
+        <div style="margin-top:28px; text-align:center;">
+          <div style="font-size:15px; font-weight:700; letter-spacing:0.04em; color:#eef3f8;">Android · Round</div>
+          <div style="font-size:12px; color:#7c8ba0; margin-top:6px; letter-spacing:0.06em;">432dp adaptive · safe circle</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Framed variant: accent border in slash colour -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-bottom:56px;">
+
+      <div style="background:#0f1a2c; border:1px solid #1c2c44; border-radius:20px; padding:40px 40px 32px; display:flex; flex-direction:column; align-items:center;">
+        <div style="width:280px; height:280px; border-radius:63px; overflow:hidden; box-shadow:0 20px 48px rgba(0,0,0,0.5); position:relative;">
+          {{ iconFramedSquare }}
+        </div>
+        <div style="margin-top:28px; text-align:center;">
+          <div style="font-size:15px; font-weight:700; letter-spacing:0.04em; color:#eef3f8;">iOS · Framed</div>
+          <div style="font-size:12px; color:#7c8ba0; margin-top:6px; letter-spacing:0.06em;">accent border · slash colour</div>
+        </div>
+      </div>
+
+      <div style="background:#0f1a2c; border:1px solid #1c2c44; border-radius:20px; padding:40px 40px 32px; display:flex; flex-direction:column; align-items:center;">
+        <div style="width:280px; height:280px; border-radius:50%; overflow:hidden; box-shadow:0 20px 48px rgba(0,0,0,0.5); position:relative;">
+          {{ iconFramedRound }}
+        </div>
+        <div style="margin-top:28px; text-align:center;">
+          <div style="font-size:15px; font-weight:700; letter-spacing:0.04em; color:#eef3f8;">Android · Framed</div>
+          <div style="font-size:12px; color:#7c8ba0; margin-top:6px; letter-spacing:0.06em;">accent ring · slash colour</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Master export (no mask) -->
+    <div style="background:#0f1a2c; border:1px solid #1c2c44; border-radius:20px; padding:36px 40px; display:flex; align-items:center; gap:40px; margin-bottom:56px;">
+      <div style="width:180px; height:180px; border-radius:0; overflow:hidden; flex:none; position:relative; box-shadow:0 12px 32px rgba(0,0,0,0.45);">
+        {{ iconMaster }}
+      </div>
+      <div>
+        <div style="font-size:15px; font-weight:700; letter-spacing:0.04em; color:#eef3f8; margin-bottom:8px;">Master · full-bleed</div>
+        <p style="max-width:460px; margin:0; font-size:13px; line-height:1.7; color:#8493a8;">Export square, no corner radius, no transparency. The glyph sits in the center 66% safe area so it survives both the squircle and circle crop.</p>
+      </div>
+    </div>
+
+    <!-- Size ladder -->
+    <div style="border-top:1px solid #1c2c44; padding-top:40px;">
+      <div style="font-size:12px; letter-spacing:0.28em; color:#7c8ba0; margin-bottom:28px;">LEGIBILITY LADDER</div>
+      <div style="display:flex; align-items:flex-end; gap:40px; flex-wrap:wrap;">
+
+        <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+          <div style="width:120px; height:120px; border-radius:27px; overflow:hidden; position:relative;">{{ ladderA }}</div>
+          <span style="font-size:11px; color:#7c8ba0; letter-spacing:0.08em;">120 · 180pt</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+          <div style="width:80px; height:80px; border-radius:18px; overflow:hidden; position:relative;">{{ ladderB }}</div>
+          <span style="font-size:11px; color:#7c8ba0; letter-spacing:0.08em;">80 · 120pt</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+          <div style="width:60px; height:60px; border-radius:14px; overflow:hidden; position:relative;">{{ ladderC }}</div>
+          <span style="font-size:11px; color:#7c8ba0; letter-spacing:0.08em;">60 · 87pt</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+          <div style="width:40px; height:40px; border-radius:9px; overflow:hidden; position:relative;">{{ ladderD }}</div>
+          <span style="font-size:11px; color:#7c8ba0; letter-spacing:0.08em;">40 · 58pt</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+          <div style="width:29px; height:29px; border-radius:7px; overflow:hidden; position:relative;">{{ ladderE }}</div>
+          <span style="font-size:11px; color:#7c8ba0; letter-spacing:0.08em;">29pt</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1120,&quot;height&quot;:900},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#3fb4f2&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#3fb4f2&quot;,&quot;#5fe0c0&quot;,&quot;#f2a03f&quot;,&quot;#a68cf2&quot;]},&quot;glyph&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#e6ecf2&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#e6ecf2&quot;,&quot;#ffffff&quot;,&quot;#cfd8e2&quot;]},&quot;bg&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#0e1a2e&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#0e1a2e&quot;,&quot;#111827&quot;,&quot;#0a0f1a&quot;]},&quot;bg2&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#0a1424&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  // Renders the icon artwork at a given pixel size. `compact` drops the slash
+  // wordmark down to just "/QWT" tightened for tiny sizes.
+  makeIcon(size, opts) {
+    opts = opts || {};
+    const bg = this.props.bg ?? '#0e1a2e';
+    const bg2 = this.props.bg2 ?? '#0a1424';
+    const accent = this.props.accent ?? '#3fb4f2';
+    const glyph = this.props.glyph ?? '#e6ecf2';
+    const compact = opts.compact ?? (size < 70);
+    const gs = opts.frame ? 0.84 : 1; // shrink glyph inside a frame so it never touches
+
+    // scale-relative metrics
+    const R = React.createElement;
+    const stripeUnit = Math.max(6, size * 0.055);
+
+    const field = R('div', {
+      key: 'field',
+      style: {
+        position: 'absolute', inset: 0,
+        background: `linear-gradient(150deg, ${bg} 0%, ${bg2} 100%)`,
+      }
+    });
+
+    // diagonal signal-wave stripes
+    const stripes = R('div', {
+      key: 'stripes',
+      style: {
+        position: 'absolute', inset: 0, opacity: 0.5,
+        background: `repeating-linear-gradient(-32deg, rgba(255,255,255,0.035) 0, rgba(255,255,255,0.035) ${stripeUnit*0.5}px, transparent ${stripeUnit*0.5}px, transparent ${stripeUnit}px)`,
+      }
+    });
+
+    // the glyph: accent slash + QWT
+    let glyphEl;
+    if (compact) {
+      glyphEl = R('div', {
+        key: 'g',
+        style: {
+          position: 'absolute', inset: 0,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontFamily: "'JetBrains Mono',ui-monospace,monospace",
+          fontWeight: 800,
+          fontSize: size * 0.30 * gs,
+          letterSpacing: '-0.02em',
+          color: glyph,
+          lineHeight: 1,
+        }
+      }, [
+        R('span', { key:'s', style:{ color: accent, marginRight: size*0.015 } }, '/'),
+        'QWT'
+      ]);
+    } else {
+      glyphEl = R('div', {
+        key: 'g',
+        style: {
+          position: 'absolute', inset: 0,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          gap: size * 0.03,
+          fontFamily: "'JetBrains Mono',ui-monospace,monospace",
+          color: glyph,
+        }
+      }, [
+        R('span', {
+          key:'s',
+          style:{
+            color: accent, fontWeight: 700, fontSize: size * 0.42 * gs,
+            transform: 'skewX(-8deg)', lineHeight: 1, display:'inline-block',
+          }
+        }, '/'),
+        R('span', {
+          key:'w',
+          style:{ fontWeight: 800, fontSize: size * 0.34 * gs, letterSpacing:'-0.03em', lineHeight: 1 }
+        }, 'QWT'),
+      ]);
+    }
+
+    // subtle top sheen for depth
+    const sheen = R('div', {
+      key: 'sheen',
+      style: {
+        position: 'absolute', inset: 0,
+        background: `radial-gradient(120% 90% at 50% -10%, rgba(120,190,245,0.14), transparent 55%)`,
+        pointerEvents: 'none',
+      }
+    });
+
+    const children = [field, stripes, sheen, glyphEl];
+
+    // optional accent frame in the slash colour, inset from the edge
+    if (opts.frame) {
+      const inset = Math.max(2, size * 0.025);
+      const bw = Math.max(1.5, size * 0.018);
+      children.push(R('div', {
+        key: 'frame',
+        style: {
+          position: 'absolute', inset: inset + 'px',
+          border: `${bw}px solid ${accent}`,
+          borderRadius: (opts.frameRadius != null ? opts.frameRadius : size * 0.14) + 'px',
+          boxShadow: `0 0 ${size*0.04}px ${accent}55`,
+          pointerEvents: 'none',
+        }
+      }));
+    }
+
+    return R('div', {
+      style: { position: 'absolute', inset: 0, overflow: 'hidden' }
+    }, children);
+  }
+
+  renderVals() {
+    return {
+      iconSquare: this.makeIcon(280),
+      iconRound: this.makeIcon(280),
+      iconFramedSquare: this.makeIcon(280, { frame: true, frameRadius: 40 }),
+      iconFramedRound: this.makeIcon(280, { frame: true, frameRadius: 999 }),
+      iconMaster: this.makeIcon(180),
+      ladderA: this.makeIcon(120),
+      ladderB: this.makeIcon(80),
+      ladderC: this.makeIcon(60, { compact: true }),
+      ladderD: this.makeIcon(40, { compact: true }),
+      ladderE: this.makeIcon(29, { compact: true }),
+    };
+  }
+}
+</script>
+</body>
+</html>
